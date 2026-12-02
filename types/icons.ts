@@ -73,6 +73,7 @@ export type PhosphorIconName =
   | 'export'
   | 'faders'
   | 'file'
+  | 'file-text'
   | 'file-xls'
   | 'folders'
   | 'highlighter'

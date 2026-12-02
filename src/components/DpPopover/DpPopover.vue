@@ -23,12 +23,25 @@
       v-on-click-outside="[close, { ignore: [trigger] }]"
       :aria-label="panelLabel"
       :data-cy="dataCy !== '' ? `${dataCy}:panel` : null"
-      class="fixed z-flyout bg-surface shadow-md text-left outline-4 outline-offset-0 outline-transparent focus-visible:outline-interactive-hover/50"
-      role="dialog"
+      class="absolute left-0 top-0 z-flyout bg-surface shadow-md text-left outline-4 outline-offset-0 outline-transparent focus-visible:outline-interactive-hover/50"
       tabindex="-1"
       @keydown.esc.stop.prevent="closeAndFocusTrigger"
       @keydown.tab="handleTab"
     >
+      <button
+        aria-label="close"
+        class="btn--blank o-link--default absolute right-2 top-2"
+        data-cy="tagDescriptionPopover:close"
+        type="button"
+        @click="closeAndFocusTrigger"
+      >
+        <dp-icon
+          aria-hidden="true"
+          icon="xmark"
+          size="large"
+          weight="bold"
+        />
+      </button>
       <slot />
     </div>
   </Teleport>
@@ -38,6 +51,7 @@
 import { autoUpdate, computePosition, flip, offset, shift } from '@floating-ui/dom'
 import { computed, nextTick, onBeforeUnmount, type PropType, ref, useId, watch } from 'vue'
 import { vOnClickOutside } from '@vueuse/components'
+import DpIcon from '~/components/DpIcon'
 
 const props = defineProps({
   // Accessible name of the trigger button, which has to announce what the button does
@@ -63,7 +77,7 @@ const props = defineProps({
     type: String as PropType<PopoverVariant>,
     required: false,
     default: 'outline',
-    validator: (prop: PopoverVariant) => ['outline'].includes(prop),
+    validator: (prop: PopoverVariant) => ['outline', 'subtle'].includes(prop),
   },
 })
 
@@ -74,10 +88,12 @@ defineOptions({
   inheritAttrs: false,
 })
 
-type PopoverVariant = 'outline'
+type PopoverVariant = 'outline' | 'subtle'
 
+// The border of `subtle` is transparent, so both variants have the same size
 const VARIANT_CLASSES: Record<PopoverVariant, string> = {
   outline: 'inline-flex cursor-pointer items-center rounded-md border border-interactive px-1.5 py-0.5 text-xs text-interactive outline-4 outline-offset-0 outline-transparent hover:bg-interactive-subtle-hover focus-visible:outline-interactive-hover/50 aria-expanded:bg-interactive-subtle-active',
+  subtle: 'inline-flex cursor-pointer items-center rounded-md border border-transparent px-1.5 py-0.5 text-xs text-interactive outline-4 outline-offset-0 outline-transparent hover:text-interactive-hover focus-visible:outline-interactive-hover/50 aria-expanded:bg-interactive-subtle-active',
 }
 
 const variantClasses = computed<string>(() => VARIANT_CLASSES[props.variant])
@@ -164,7 +180,12 @@ const handleKeydown = (event: KeyboardEvent): void => {
   }
 }
 
-// Below the trigger, flipped above if there is no space. Fixed positioning avoids clipping by scroll containers.
+/*
+ * Below the trigger, flipped above if there is no space.
+ * The panel is teleported out of scroll containers, so it is not clipped by them. It is positioned absolutely
+ * relative to the page, so it moves together with the page when the page is scrolled. With fixed positioning,
+ * it would only follow after the scroll event and flicker.
+ */
 const updatePosition = async (): Promise<void> => {
   const panelEl = panel.value
 
@@ -175,7 +196,7 @@ const updatePosition = async (): Promise<void> => {
   const { x, y } = await computePosition(trigger.value, panelEl, {
     middleware: [offset(OFFSET), flip(), shift({ padding: VIEWPORT_PADDING })],
     placement: 'bottom-start',
-    strategy: 'fixed',
+    strategy: 'absolute',
   })
 
   // The panel may have been closed or replaced while the position was computed
@@ -205,8 +226,12 @@ watch(isOpen, async (open) => {
 
   if (trigger.value && panel.value) {
     stopAutoUpdate = autoUpdate(trigger.value, panel.value, updatePosition)
-    // The panel is teleported away from the trigger, so keyboard and screen reader users have to be moved into it
-    panel.value.focus()
+    /*
+     * The panel is teleported away from the trigger, so keyboard and screen reader users have to be moved into it.
+     * Its position is computed asynchronously, so it is still at the top of the page here. Without `preventScroll`,
+     * the browser would scroll the page there.
+     */
+    panel.value.focus({ preventScroll: true })
   }
 })
 

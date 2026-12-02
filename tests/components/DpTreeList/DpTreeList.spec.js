@@ -142,6 +142,17 @@ describe('DpTreeList', () => {
     expect(nodes.length).toBe(expectedNodeCount)
   })
 
+  it('passes changed options to the nodes and the selection manager', async () => {
+    await wrapper.setProps({ options: { dragLeaves: true, leavesSelectable: false } })
+
+    const nodeOptions = wrapper.findComponent({ name: 'DpTreeListNode' }).props('options')
+    expect(nodeOptions.dragLeaves).toBe(true)
+    expect(nodeOptions.leavesSelectable).toBe(false)
+    // Defaults are still merged in
+    expect(nodeOptions.draggable.handle).toBe('.c-treelist__drag-handle')
+    expect(wrapper.vm.selectionManager.options.leavesSelectable).toBe(false)
+  })
+
   describe('toggle all', () => {
     const stubs = {
       // Keeps the slot, which holds the nested nodes

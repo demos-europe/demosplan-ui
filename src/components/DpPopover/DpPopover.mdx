@@ -7,11 +7,11 @@ import * as DpPopoverStories from './DpPopover.stories'
 
 The Popover component renders a button that toggles a panel with additional information.
 
-The panel is teleported to the `body` and positioned with `position: fixed` (via [FloatingUI](https://floating-ui.com/)),
-so it is not clipped by scroll containers like tables with `overflow-x: auto`.
+The panel is teleported to the `body` and positioned with `position: absolute` (via [FloatingUI](https://floating-ui.com/)),
+so it is not clipped by scroll containers like tables with `overflow-x: auto`, and moves together with the page when the page is scrolled.
 It closes on click outside and on `Escape`.
 
-The trigger is styled with the prop `variant` (currently `outline`). Layout classes are passed with `class` and applied to the trigger button.
+The trigger is styled with the prop `variant`: `outline` (primary color with border) or `subtle` (primary color without border, e.g. for icons). Layout classes are passed with `class` and applied to the trigger button.
 
 Use the `Flyout` component for menus with actions instead.
 

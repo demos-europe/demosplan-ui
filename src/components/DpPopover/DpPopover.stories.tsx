@@ -27,6 +27,12 @@ const meta: Meta<typeof DpPopover> = {
             </dp-popover>
         `
     }),
+    argTypes: {
+        variant: {
+            control: 'select',
+            options: ['outline', 'subtle']
+        }
+    },
     parameters: {
         docs: {
             description: {
@@ -45,5 +51,13 @@ export const Default: Story = {
         ariaLabel: 'Show more',
         panelLabel: 'Popover title',
         variant: 'outline'
+    }
+}
+
+export const Subtle: Story = {
+    args: {
+        ariaLabel: 'Show more',
+        panelLabel: 'Popover title',
+        variant: 'subtle'
     }
 }

@@ -5,7 +5,7 @@ Since v0.0.10, this Changelog is formatted according to the [Common Changelog][c
 ## Unreleased
 
 ### Added
-- DpIcon: Add `folder` and `folder-open` icons ([@riechedemos](https://github.com/riechedemos))
+- ([#1660](https://github.com/demos-europe/demosplan-ui/pull/1660)) DpIcon: Add `folder` and `folder-open` icons ([@riechedemos](https://github.com/riechedemos))
 
 ## v0.41.0 - 2026-11-19
 

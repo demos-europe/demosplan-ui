@@ -30,7 +30,7 @@ const dpValidateMultiselectDirective = {
 
     const component = binding.instance
     const hasOptions = component.groupValues ? component.options.some(group => group[component.groupValues].length > 0) : component.options.length > 0
-    const isValid = !hasOptions ? true : checkValue(component.value)
+    const isValid = !hasOptions ? true : checkValue(component.modelValue)
 
     component.$el.setAttribute('data-dp-validate-is-valid', isValid)
   },

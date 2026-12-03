@@ -31,7 +31,7 @@
     >
       <button
         aria-label="close"
-        class="btn--blank o-link--default absolute right-2 top-2"
+        class="btn--blank o-link--default block ml-auto mr-2 mt-2"
         :data-cy="`${dataCy}:close`"
         type="button"
         @click="closeAndFocusTrigger"
@@ -91,10 +91,10 @@ defineOptions({
 
 type PopoverVariant = 'outline' | 'subtle'
 
-const BASE_CLASSES = 'inline-flex cursor-pointer items-center rounded-md px-1.5 py-0.5 text-xs text-interactive outline-4 outline-offset-0 outline-transparent focus-visible:outline-interactive-hover/50 aria-expanded:bg-interactive-subtle-active'
+const BASE_CLASSES = 'inline-flex cursor-pointer items-center rounded-md text-xs text-interactive outline-4 outline-offset-0 outline-transparent focus-visible:outline-interactive-hover/50'
 
 const VARIANT_CLASSES: Record<PopoverVariant, string> = {
-  outline: `${BASE_CLASSES} border border-interactive hover:bg-interactive-subtle-hover`,
+  outline: `${BASE_CLASSES} px-1.5 py-0.5 border border-interactive hover:bg-interactive-subtle-hover aria-expanded:bg-interactive-subtle-active`,
   subtle: `${BASE_CLASSES} border border-transparent hover:text-interactive-hover`,
 }
 

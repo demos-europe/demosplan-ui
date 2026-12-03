@@ -142,15 +142,38 @@ describe('DpTreeList', () => {
     expect(nodes.length).toBe(expectedNodeCount)
   })
 
-  it('passes changed options to the nodes and the selection manager', async () => {
-    await wrapper.setProps({ options: { dragLeaves: true, leavesSelectable: false } })
+  describe('options watcher', () => {
+    it('runs initOptions with the new values when the options change', async () => {
+      const initOptionsSpy = vi.spyOn(wrapper.vm, 'initOptions')
 
-    const nodeOptions = wrapper.findComponent({ name: 'DpTreeListNode' }).props('options')
-    expect(nodeOptions.dragLeaves).toBe(true)
-    expect(nodeOptions.leavesSelectable).toBe(false)
-    // Defaults are still merged in
-    expect(nodeOptions.draggable.handle).toBe('.c-treelist__drag-handle')
-    expect(wrapper.vm.selectionManager.options.leavesSelectable).toBe(false)
+      await wrapper.setProps({ options: { dragLeaves: true } })
+
+      expect(initOptionsSpy).toHaveBeenCalledTimes(1)
+      expect(wrapper.vm.opts.dragLeaves).toBe(true)
+
+      // Values that are not passed anymore fall back to the defaults
+      expect(wrapper.vm.opts.branchesSelectable).toBe(false)
+      expect(wrapper.vm.opts.draggable.handle).toBe('.c-treelist__drag-handle')
+    })
+
+    it('runs initOptions when an option is changed in place', async () => {
+      const initOptionsSpy = vi.spyOn(wrapper.vm, 'initOptions')
+
+      // The object reference stays the same, so only a deep watcher notices the change
+      wrapper.props('options').dragLeaves = true
+      await wrapper.vm.$nextTick()
+
+      expect(initOptionsSpy).toHaveBeenCalledTimes(1)
+      expect(wrapper.vm.opts.dragLeaves).toBe(true)
+    })
+
+    it('does not run initOptions when other props change', async () => {
+      const initOptionsSpy = vi.spyOn(wrapper.vm, 'initOptions')
+
+      await wrapper.setProps({ treeData: createTreeData() })
+
+      expect(initOptionsSpy).not.toHaveBeenCalled()
+    })
   })
 
   describe('toggle all', () => {

@@ -93,13 +93,13 @@ describe('DpPopover', () => {
   })
 
   it('closes the panel and moves the focus to the trigger when Tab is pressed on the last element of the panel', async () => {
-    wrapper = mountPopover({}, '<button type="button">Action</button>')
+    wrapper = mountPopover({}, '<button type="button" id="lastPanelElement">Action</button>')
     await open()
-    const action = panel().querySelector('button')
-    action.focus()
+    const lastPanelElement = panel().querySelector('#lastPanelElement')
+    lastPanelElement.focus()
 
     const event = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, key: 'Tab' })
-    action.dispatchEvent(event)
+    lastPanelElement.dispatchEvent(event)
     await nextTick()
 
     expect(panel()).toBeNull()

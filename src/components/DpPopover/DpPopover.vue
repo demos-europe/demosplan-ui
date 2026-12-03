@@ -24,6 +24,7 @@
       :aria-label="panelLabel"
       :data-cy="dataCy !== '' ? `${dataCy}:panel` : null"
       class="absolute left-0 top-0 z-flyout bg-surface shadow-md text-left outline-4 outline-offset-0 outline-transparent focus-visible:outline-interactive-hover/50"
+      role="dialog"
       tabindex="-1"
       @keydown.esc.stop.prevent="closeAndFocusTrigger"
       @keydown.tab="handleTab"
@@ -31,7 +32,7 @@
       <button
         aria-label="close"
         class="btn--blank o-link--default absolute right-2 top-2"
-        data-cy="tagDescriptionPopover:close"
+        :data-cy="`${dataCy}:close`"
         type="button"
         @click="closeAndFocusTrigger"
       >
@@ -50,8 +51,10 @@
 <script setup lang="ts">
 import { autoUpdate, computePosition, flip, offset, shift } from '@floating-ui/dom'
 import { computed, nextTick, onBeforeUnmount, type PropType, ref, useId, watch } from 'vue'
-import { vOnClickOutside } from '@vueuse/components'
 import DpIcon from '~/components/DpIcon'
+import { vOnClickOutside } from '@vueuse/components'
+
+const BASE_CLASSES = 'inline-flex cursor-pointer items-center rounded-md px-1.5 py-0.5 text-xs text-interactive outline-4 outline-offset-0 outline-transparent focus-visible:outline-interactive-hover/50 aria-expanded:bg-interactive-subtle-active'
 
 const props = defineProps({
   // Accessible name of the trigger button, which has to announce what the button does
@@ -90,10 +93,9 @@ defineOptions({
 
 type PopoverVariant = 'outline' | 'subtle'
 
-// The border of `subtle` is transparent, so both variants have the same size
 const VARIANT_CLASSES: Record<PopoverVariant, string> = {
-  outline: 'inline-flex cursor-pointer items-center rounded-md border border-interactive px-1.5 py-0.5 text-xs text-interactive outline-4 outline-offset-0 outline-transparent hover:bg-interactive-subtle-hover focus-visible:outline-interactive-hover/50 aria-expanded:bg-interactive-subtle-active',
-  subtle: 'inline-flex cursor-pointer items-center rounded-md border border-transparent px-1.5 py-0.5 text-xs text-interactive outline-4 outline-offset-0 outline-transparent hover:text-interactive-hover focus-visible:outline-interactive-hover/50 aria-expanded:bg-interactive-subtle-active',
+  outline: `${BASE_CLASSES} border border-interactive hover:bg-interactive-subtle-hover`,
+  subtle: `${BASE_CLASSES} border border-transparent hover:text-interactive-hover`,
 }
 
 const variantClasses = computed<string>(() => VARIANT_CLASSES[props.variant])

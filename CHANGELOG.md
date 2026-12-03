@@ -8,7 +8,7 @@ Since v0.0.10, this Changelog is formatted according to the [Common Changelog][c
 - ([#1661](https://github.com/demos-europe/demosplan-ui/pull/1661))
   - DpPopover: position 'absolute' instead of the 'fixed' and new close button
   - DpTreeList: react to changes of the options prop
-  - new icon 'file-text' icon ([@sakutademos](https://github.com/sakutademos))
+  - new 'file-text' icon ([@sakutademos](https://github.com/sakutademos))
 
 ## v0.41.0 - 2026-11-19
 

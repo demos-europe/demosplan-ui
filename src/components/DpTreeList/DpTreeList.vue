@@ -286,7 +286,16 @@ export default {
     // Options may change after mounting (e.g. dragLeaves). A change resets the selection.
     options: {
       handler () {
+        const previousSelectedIds = new Set(
+          (this.selectionManager?.getSelectedNodes() ?? []).map(({ id }) => id),
+        )
         this.initOptions()
+        const selectedNodes = this.filterSelectableNodes(this.selectionManager.getSelectedNodes())
+
+        if (selectedNodes.length !== previousSelectedIds.size ||
+          selectedNodes.some(({ id }) => !previousSelectedIds.has(id))) {
+          this.$emit('node-selection-change', selectedNodes)
+        }
       },
       deep: true,
     },

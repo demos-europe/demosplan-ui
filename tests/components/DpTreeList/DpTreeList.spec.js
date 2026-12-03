@@ -143,12 +143,12 @@ describe('DpTreeList', () => {
   })
 
   describe('options watcher', () => {
-    it('runs initOptions with the new values when the options change', async () => {
-      const initOptionsSpy = vi.spyOn(wrapper.vm, 'initOptions')
+    it('runs updateOptions with the new values when the options change', async () => {
+      const updateOptionsSpy = vi.spyOn(wrapper.vm, 'updateOptions')
 
       await wrapper.setProps({ options: { dragLeaves: true } })
 
-      expect(initOptionsSpy).toHaveBeenCalledTimes(1)
+      expect(updateOptionsSpy).toHaveBeenCalledTimes(1)
       expect(wrapper.vm.opts.dragLeaves).toBe(true)
 
       // Values that are not passed anymore fall back to the defaults
@@ -156,23 +156,58 @@ describe('DpTreeList', () => {
       expect(wrapper.vm.opts.draggable.handle).toBe('.c-treelist__drag-handle')
     })
 
-    it('runs initOptions when an option is changed in place', async () => {
-      const initOptionsSpy = vi.spyOn(wrapper.vm, 'initOptions')
+    it('runs updateOptions when an option is changed in place', async () => {
+      const updateOptionsSpy = vi.spyOn(wrapper.vm, 'updateOptions')
 
       // The object reference stays the same, so only a deep watcher notices the change
       wrapper.props('options').dragLeaves = true
       await wrapper.vm.$nextTick()
 
-      expect(initOptionsSpy).toHaveBeenCalledTimes(1)
+      expect(updateOptionsSpy).toHaveBeenCalledTimes(1)
       expect(wrapper.vm.opts.dragLeaves).toBe(true)
     })
 
-    it('does not run initOptions when other props change', async () => {
-      const initOptionsSpy = vi.spyOn(wrapper.vm, 'initOptions')
+    it('does not run updateOptions when other props change', async () => {
+      const updateOptionsSpy = vi.spyOn(wrapper.vm, 'updateOptions')
 
       await wrapper.setProps({ treeData: createTreeData() })
 
-      expect(initOptionsSpy).not.toHaveBeenCalled()
+      expect(updateOptionsSpy).not.toHaveBeenCalled()
+    })
+
+    it('keeps the selection when the drag options change', async () => {
+      wrapper.vm.handleNodeSelectionChanged('2')
+      const emittedBefore = wrapper.emitted('node-selection-change').length
+
+      await wrapper.setProps({ options: { branchesSelectable: true, leavesSelectable: true, dragLeaves: true } })
+
+      expect(wrapper.vm.selectionManager.getSelectedNodes().map(({ id }) => id)).toEqual(['2'])
+      // The selection did not change, so the parent does not need to be informed
+      expect(wrapper.emitted('node-selection-change')).toHaveLength(emittedBefore)
+    })
+
+    it('keeps the selection when the parent passes new tree data together with new drag options', async () => {
+      wrapper.vm.handleNodeSelectionChanged('2')
+      wrapper.vm.handleNodeSelectionChanged('5')
+
+      // Parents often rebuild the tree data when dragging is switched on or off
+      await wrapper.setProps({
+        options: { branchesSelectable: true, leavesSelectable: true, dragLeaves: true },
+        treeData: createTreeData(),
+      })
+
+      expect(wrapper.vm.selectionManager.getSelectedNodes().map(({ id }) => id)).toEqual(['2', '5'])
+    })
+
+    it('drops selected nodes that are not in the new tree data anymore', async () => {
+      wrapper.vm.handleNodeSelectionChanged('2')
+      wrapper.vm.handleNodeSelectionChanged('5')
+      const treeDataWithoutLeaf5 = createTreeData()
+      treeDataWithoutLeaf5[1].children = treeDataWithoutLeaf5[1].children.filter(({ id }) => id !== '5')
+
+      await wrapper.setProps({ treeData: treeDataWithoutLeaf5 })
+
+      expect(wrapper.vm.selectionManager.getSelectedNodes().map(({ id }) => id)).toEqual(['2'])
     })
   })
 

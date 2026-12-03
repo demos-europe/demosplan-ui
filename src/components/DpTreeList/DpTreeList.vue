@@ -283,19 +283,10 @@ export default {
   },
 
   watch: {
-    // Options may change after mounting (e.g. dragLeaves). A change resets the selection.
+    // Drag options (e.g. dragLeaves) may change after mounting. The selection is kept.
     options: {
       handler () {
-        const previousSelectedIds = new Set(
-          (this.selectionManager?.getSelectedNodes() ?? []).map(({ id }) => id),
-        )
-        this.initOptions()
-        const selectedNodes = this.filterSelectableNodes(this.selectionManager.getSelectedNodes())
-
-        if (selectedNodes.length !== previousSelectedIds.size ||
-          selectedNodes.some(({ id }) => !previousSelectedIds.has(id))) {
-          this.$emit('node-selection-change', selectedNodes)
-        }
+        this.updateOptions()
       },
       deep: true,
     },
@@ -470,6 +461,13 @@ export default {
         this.allElementsSelected = false
         this.$emit('node-selection-change', [])
       }
+    },
+
+    // Unlike initOptions, this keeps the selection, because the existing selection manager is reused
+    updateOptions () {
+      this.opts = deepMerge(getDefaultOptions(), this.options)
+      this.selectionManager.setOptions(this.opts)
+      this.scheduleTreeUpdate()
     },
   },
 

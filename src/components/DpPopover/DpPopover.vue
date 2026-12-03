@@ -54,8 +54,6 @@ import { computed, nextTick, onBeforeUnmount, type PropType, ref, useId, watch }
 import DpIcon from '~/components/DpIcon'
 import { vOnClickOutside } from '@vueuse/components'
 
-const BASE_CLASSES = 'inline-flex cursor-pointer items-center rounded-md px-1.5 py-0.5 text-xs text-interactive outline-4 outline-offset-0 outline-transparent focus-visible:outline-interactive-hover/50 aria-expanded:bg-interactive-subtle-active'
-
 const props = defineProps({
   // Accessible name of the trigger button, which has to announce what the button does
   ariaLabel: {
@@ -92,6 +90,8 @@ defineOptions({
 })
 
 type PopoverVariant = 'outline' | 'subtle'
+
+const BASE_CLASSES = 'inline-flex cursor-pointer items-center rounded-md px-1.5 py-0.5 text-xs text-interactive outline-4 outline-offset-0 outline-transparent focus-visible:outline-interactive-hover/50 aria-expanded:bg-interactive-subtle-active'
 
 const VARIANT_CLASSES: Record<PopoverVariant, string> = {
   outline: `${BASE_CLASSES} border border-interactive hover:bg-interactive-subtle-hover`,

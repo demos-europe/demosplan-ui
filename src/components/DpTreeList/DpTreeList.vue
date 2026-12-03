@@ -113,7 +113,6 @@ import { dragHandleWidth } from './utils/constants'
 import { SelectionManager } from './utils/SelectionManager'
 import { Stickier } from '~/lib'
 
-// A function, because deepMerge mutates its target and the defaults must not change
 const getDefaultOptions = () => ({
   branchesSelectable: false,
   leavesSelectable: false,

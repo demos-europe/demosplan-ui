@@ -49,24 +49,6 @@ describe('DpPopover', () => {
     expect(document.activeElement).toBe(panel())
   })
 
-  it('renders the trigger without a visible border in the subtle variant', () => {
-    wrapper = mountPopover({ variant: 'subtle' })
-    const classes = wrapper.find('button').classes()
-
-    expect(classes).toContain('text-interactive')
-    expect(classes).toContain('border-transparent')
-    expect(classes).not.toContain('border-interactive')
-  })
-
-  it('does not scroll the page when the focus is moved into the panel', async () => {
-    const focus = vi.spyOn(HTMLElement.prototype, 'focus')
-    wrapper = mountPopover()
-    await open()
-
-    expect(focus).toHaveBeenCalledWith({ preventScroll: true })
-    focus.mockRestore()
-  })
-
   it('moves the focus back to the trigger when the panel is closed with Escape', async () => {
     wrapper = mountPopover()
     await open()

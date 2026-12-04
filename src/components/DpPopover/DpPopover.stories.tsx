@@ -3,6 +3,7 @@ import DpPopover from './'
 
 interface IDpPopover {
     ariaLabel: string
+    closeButton: boolean
     variant: string
     panelLabel: string
 }
@@ -27,6 +28,12 @@ const meta: Meta<typeof DpPopover> = {
             </dp-popover>
         `
     }),
+    argTypes: {
+        variant: {
+            control: 'select',
+            options: ['outline', 'subtle']
+        }
+    },
     parameters: {
         docs: {
             description: {
@@ -43,7 +50,16 @@ type Story = StoryObj<IDpPopover>
 export const Default: Story = {
     args: {
         ariaLabel: 'Show more',
+        closeButton: false,
         panelLabel: 'Popover title',
         variant: 'outline'
+    }
+}
+
+export const Subtle: Story = {
+    args: {
+        ariaLabel: 'Show more',
+        panelLabel: 'Popover title',
+        variant: 'subtle'
     }
 }

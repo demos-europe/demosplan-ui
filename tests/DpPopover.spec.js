@@ -42,6 +42,28 @@ describe('DpPopover', () => {
     wrapper = null
   })
 
+  describe('close button', () => {
+    const closeButton = () => panel().querySelector('[aria-label="close"]')
+
+    it('is not rendered by default', async () => {
+      wrapper = mountPopover()
+      await open()
+
+      expect(closeButton()).toBeNull()
+    })
+
+    it('closes the panel and moves the focus to the trigger if closeButton is set', async () => {
+      wrapper = mountPopover({ closeButton: true })
+      await open()
+
+      closeButton().click()
+      await nextTick()
+
+      expect(panel()).toBeNull()
+      expect(document.activeElement).toBe(wrapper.find('button').element)
+    })
+  })
+
   it('moves the focus into the panel when it opens', async () => {
     wrapper = mountPopover()
     await open()
@@ -75,13 +97,13 @@ describe('DpPopover', () => {
   })
 
   it('closes the panel and moves the focus to the trigger when Tab is pressed on the last element of the panel', async () => {
-    wrapper = mountPopover({}, '<button type="button">Action</button>')
+    wrapper = mountPopover({}, '<button type="button" id="lastPanelElement">Action</button>')
     await open()
-    const action = panel().querySelector('button')
-    action.focus()
+    const lastPanelElement = panel().querySelector('#lastPanelElement')
+    lastPanelElement.focus()
 
     const event = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, key: 'Tab' })
-    action.dispatchEvent(event)
+    lastPanelElement.dispatchEvent(event)
     await nextTick()
 
     expect(panel()).toBeNull()

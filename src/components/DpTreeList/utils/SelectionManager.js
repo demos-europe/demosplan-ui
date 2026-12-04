@@ -36,13 +36,43 @@ export class SelectionManager {
   }
 
   /**
+   * Replace the options while keeping the selection, e.g. when the options of the tree list change.
+   */
+  setOptions(options = {}) {
+    this.options = {
+      ...this.options,
+      ...options,
+    }
+    this._countSelectableNodes()
+  }
+
+  /**
    * Build optimized indexes from tree data
-   * Only called when tree structure changes
+   * Only called when tree structure changes.
+   * The selection is kept for all nodes that still exist in the new tree data.
    */
   buildIndexes(treeData, branchIdentifier) {
+    const previousSelectedNodes = new Set(this.selectedNodes)
+    const previousExplicitlySelected = new Set(this.explicitlySelected)
+
     this.clearIndexes()
     this._buildIndexesRecursively(treeData, null, [], branchIdentifier)
+    this._restoreSelection(previousSelectedNodes, previousExplicitlySelected)
     this._countSelectableNodes()
+  }
+
+  _restoreSelection(previousSelectedNodes, previousExplicitlySelected) {
+    previousSelectedNodes.forEach(nodeId => {
+      if (this.nodeType.has(nodeId)) {
+        this.selectedNodes.add(nodeId)
+      }
+    })
+
+    previousExplicitlySelected.forEach(nodeId => {
+      if (this.nodeType.has(nodeId)) {
+        this.explicitlySelected.add(nodeId)
+      }
+    })
   }
 
   _buildIndexesRecursively(nodes, parentId, path, branchIdentifier) {

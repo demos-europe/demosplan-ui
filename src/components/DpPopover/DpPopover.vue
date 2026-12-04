@@ -30,6 +30,7 @@
       @keydown.tab="handleTab"
     >
       <button
+        v-if="closeButton"
         aria-label="close"
         class="btn--blank o-link--default block ml-auto mr-2 mt-2"
         :data-cy="`${dataCy}:close`"
@@ -59,6 +60,12 @@ const props = defineProps({
   ariaLabel: {
     type: String,
     required: true,
+  },
+
+  closeButton: {
+    type: Boolean,
+    required: false,
+    default: false,
   },
 
   dataCy: {

@@ -7,6 +7,9 @@ Since v0.0.10, this Changelog is formatted according to the [Common Changelog][c
 ### Added
 - ([#1663](https://github.com/demos-europe/demosplan-ui/pull/1663)) obscureHtml: Add util that renders `<dp-obscure>` tags in an html string like DpObscure ([@mussbach](https://github.com/mussbach))
 
+### Fixed
+- ([#1664](https://github.com/demos-europe/demosplan-ui/pull/1664)) DpMultiselect: Fix pre-filled required fields failing validation until changed ([@hwiem](https://github.com/hwiem))
+
 ## v0.41.0 - 2026-11-19
 
 ### Added

@@ -1,3 +1,9 @@
+import {
+  describe,
+  expect,
+  it,
+} from 'vitest'
+
 import DpObscure from '~/components/DpObscure'
 import { obscureHtml } from '~/utils/obscureHtml'
 import shallowMountWithGlobalMocks from './helpers/shallowMountWithGlobalMocks'

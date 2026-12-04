@@ -37,7 +37,6 @@ export class SelectionManager {
 
   /**
    * Replace the options while keeping the selection, e.g. when the options of the tree list change.
-   * Selected nodes that are not selectable anymore are kept, but not returned by getSelectedNodes.
    */
   setOptions(options = {}) {
     this.options = {

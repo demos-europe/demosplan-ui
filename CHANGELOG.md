@@ -8,6 +8,8 @@ Since v0.0.10, this Changelog is formatted according to the [Common Changelog][c
 - ([#1660](https://github.com/demos-europe/demosplan-ui/pull/1660)) DpIcon: Add `folder` and `folder-open` icons ([@riechedemos](https://github.com/riechedemos))
 - ([#1663](https://github.com/demos-europe/demosplan-ui/pull/1663)) obscureHtml: Add util that renders `<dp-obscure>` tags in an html string like DpObscure ([@mussbach](https://github.com/mussbach))
 
+### Changed
+- ([#1668](https://github.com/demos-europe/demosplan-ui/pull/1668)) BREAKING: DpEditor: use `modelValue`/`update:modelValue` instead of `value`/`input` ([@hwiem](https://github.com/hwiem))
 
 ## v0.41.0 - 2026-11-19
 

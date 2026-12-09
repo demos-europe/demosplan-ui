@@ -35,9 +35,9 @@
       @file-remove="handleRemove"
     />
 
-    <div
+    <output
+      :aria-label="mergedTranslations.uploadFiles"
       :class="prefixClass('layout__item u-1-of-1')"
-      role="status"
     >
       <div
         v-if="isUploading"
@@ -47,7 +47,7 @@
         <dp-loading hide-label />
         <span v-text="mergedTranslations.uploadInProgress" />
       </div>
-    </div>
+    </output>
 
     <!--
       If the component is used in the context of a "traditional" form post, the hashes (ids)

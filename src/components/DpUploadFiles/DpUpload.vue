@@ -105,6 +105,7 @@ export default {
     'file-added',
     'file-error',
     'upload',
+    'uploading',
     'uploads-completed',
     'upload-success',
   ],
@@ -113,6 +114,7 @@ export default {
     return {
       currentFileHash: '',
       currentFileId: '',
+      isUploading: false,
       uppy: null,
       uppyTranslations: {
         strings: {
@@ -276,6 +278,16 @@ export default {
 
     this.uppy.on('upload', data => {
       this.$emit('upload', data)
+    })
+
+    // Uppy keeps an upload in `currentUploads` until it has succeeded, failed or been cancelled
+    this.uppy.on('state-update', (_prev, next) => {
+      const isUploading = Object.keys(next.currentUploads ?? {}).length > 0
+
+      if (isUploading !== this.isUploading) {
+        this.isUploading = isUploading
+        this.$emit('uploading', isUploading)
+      }
     })
 
     this.uppy.on('restriction-failed', () => {

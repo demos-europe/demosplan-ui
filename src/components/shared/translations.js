@@ -215,6 +215,7 @@ const de = {
   upload: {
     failed: 'Fehler beim Upload von Datei %{file}',
     files: 'Dateien hochladen',
+    inProgress: 'Upload läuft. Speichern ist möglich, sobald der Upload abgeschlossen ist.',
     select: {
       image(maxUploadSize) {
         return `Bild zum Upload hierher ziehen oder vom %{browse} auswählen (max. ${maxUploadSize})`

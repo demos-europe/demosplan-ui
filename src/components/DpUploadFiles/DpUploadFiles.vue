@@ -25,6 +25,7 @@
       :translations="mergedTranslations"
       :tus-endpoint="tusEndpoint"
       @upload-success="handleUpload"
+      @uploading="handleUploading"
     /><!--
 
  --><dp-uploaded-file-list
@@ -33,6 +34,20 @@
       :files="uploadedFiles"
       @file-remove="handleRemove"
     />
+
+    <output
+      :aria-label="mergedTranslations.uploadFiles"
+      :class="prefixClass('layout__item u-1-of-1')"
+    >
+      <div
+        v-if="isUploading"
+        class="flex items-center gap-1 mt-1"
+        data-cy="uploadFiles:inProgress"
+      >
+        <dp-loading hide-label />
+        <span v-text="mergedTranslations.uploadInProgress" />
+      </div>
+    </output>
 
     <!--
       If the component is used in the context of a "traditional" form post, the hashes (ids)
@@ -51,9 +66,11 @@
 </template>
 
 <script>
+import { lockFormSubmit, unlockFormSubmit } from './utils/formSubmitLock'
 import { prefixClassMixin, sessionStorageMixin } from '~/mixins'
 import { de } from '~/components/shared/translations'
 import DpLabel from '../DpLabel/DpLabel'
+import DpLoading from '../DpLoading/DpLoading'
 import DpUpload from './DpUpload'
 import DpUploadedFileList from './DpUploadedFileList'
 
@@ -62,6 +79,7 @@ export default {
 
   components: {
     DpLabel,
+    DpLoading,
     DpUpload,
     DpUploadedFileList,
   },
@@ -69,6 +87,16 @@ export default {
   mixins: [prefixClassMixin, sessionStorageMixin],
 
   props: {
+    /**
+     * While a file is uploading, the submit buttons of the surrounding form are disabled
+     * and its submit event is blocked, so the form is not posted without the file hashes.
+     */
+    blockFormSubmitWhileUploading: {
+      type: Boolean,
+      required: false,
+      default: true,
+    },
+
     /**
      * Array of mimeTypes or a defined preset as String
      * @see ./src/lib/FileInfo.js
@@ -249,6 +277,7 @@ export default {
   emits: [
     'file-remove',
     'upload-success',
+    'uploading',
   ],
 
   provide () {
@@ -262,7 +291,10 @@ export default {
       fileHashes: [],
       defaultTranslations: {
         uploadFiles: de.upload.files,
+        uploadInProgress: de.upload.inProgress,
       },
+      isUploading: false,
+      lockedForm: null,
       mergedTranslations: {},
       uploadedFiles: [],
     }
@@ -314,6 +346,35 @@ export default {
       document.dispatchEvent(new CustomEvent('uploadSuccess', { detail: { file: file, fieldName: this.name } }))
     },
 
+    handleUploading (isUploading) {
+      this.isUploading = isUploading
+      this.$emit('uploading', isUploading)
+
+      if (isUploading) {
+        this.lockForm()
+      } else {
+        this.unlockForm()
+      }
+    },
+
+    lockForm () {
+      const form = this.$el.closest('form')
+
+      if (!this.blockFormSubmitWhileUploading || !form || this.lockedForm) {
+        return
+      }
+
+      lockFormSubmit(form)
+      this.lockedForm = form
+    },
+
+    unlockForm () {
+      if (this.lockedForm) {
+        unlockFormSubmit(this.lockedForm)
+        this.lockedForm = null
+      }
+    },
+
     removeFile (file) {
       if (this.needsHiddenInput) {
         this.fileHashes = this.fileHashes.filter(hash => hash !== file.hash)
@@ -330,6 +391,10 @@ export default {
 
   mounted () {
     this.uploadedFiles = this.getItemFromSessionStorage(this.storageName) || []
+  },
+
+  beforeUnmount () {
+    this.unlockForm()
   },
 }
 </script>

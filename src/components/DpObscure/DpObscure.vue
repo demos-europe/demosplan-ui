@@ -1,6 +1,6 @@
 <template>
   <span
-    class="u-obscure"
+    :class="obscureClass"
     :title="title"
   >
     <slot />
@@ -8,14 +8,15 @@
 </template>
 
 <script>
-import { de } from '../shared/translations'
+import { OBSCURE_CLASS, OBSCURE_TITLE } from '~/utils/obscureHtml'
 
 export default {
   name: 'DpObscure',
 
   data () {
     return {
-      title: de.obscure.title,
+      obscureClass: OBSCURE_CLASS,
+      title: OBSCURE_TITLE,
     }
   },
 }

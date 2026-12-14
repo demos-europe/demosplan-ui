@@ -6,11 +6,8 @@ const dpValidateMultiselectDirective = {
       return
     }
 
-    // Set initially correct validity value (no dropdown options => isValid)
-    const component = binding.instance
-    const hasOptions = component.groupValues ? component.options.some(group => group[component.groupValues].length > 0) : component.options.length > 0
+    setValidity(binding.instance)
 
-    component.$el.setAttribute('data-dp-validate-is-valid', !hasOptions)
     const validateMultiselectField = (e) => {
       e.stopPropagation()
       const validate = () => {
@@ -28,12 +25,16 @@ const dpValidateMultiselectDirective = {
       return
     }
 
-    const component = binding.instance
-    const hasOptions = component.groupValues ? component.options.some(group => group[component.groupValues].length > 0) : component.options.length > 0
-    const isValid = !hasOptions ? true : checkValue(component.value)
-
-    component.$el.setAttribute('data-dp-validate-is-valid', isValid)
+    setValidity(binding.instance)
   },
+}
+
+// No dropdown options => nothing to choose from, so the field counts as valid
+function setValidity (component) {
+  const hasOptions = component.groupValues ? component.options.some(group => group[component.groupValues].length > 0) : component.options.length > 0
+  const isValid = !hasOptions ? true : checkValue(component.value)
+
+  component.$el.setAttribute('data-dp-validate-is-valid', isValid)
 }
 
 function checkValue (val) {

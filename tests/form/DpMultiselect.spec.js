@@ -105,6 +105,33 @@ describe('DpMultiselect', () => {
 
       expect(multiselect.classes()).not.toContain('is-required')
     })
+
+    it.each([
+      ['single select', objectOptions[0], false],
+      ['multiple select', [objectOptions[0]], true],
+    ])('is valid on mount when a required %s is pre-filled', (_, value, multiple) => {
+      const wrapper = mount(DpMultiselect, {
+        props: { options: objectOptions, required: true, value, multiple },
+      })
+
+      expect(wrapper.attributes('data-dp-validate-is-valid')).toBe('true')
+    })
+
+    it('is invalid on mount when a required multiselect with options is empty', () => {
+      const wrapper = mount(DpMultiselect, {
+        props: { options: objectOptions, required: true, value: null },
+      })
+
+      expect(wrapper.attributes('data-dp-validate-is-valid')).toBe('false')
+    })
+
+    it('is valid on mount when a required multiselect has no options', () => {
+      const wrapper = mount(DpMultiselect, {
+        props: { options: [], required: true, value: null },
+      })
+
+      expect(wrapper.attributes('data-dp-validate-is-valid')).toBe('true')
+    })
   })
 
   describe('Selection Controls', () => {

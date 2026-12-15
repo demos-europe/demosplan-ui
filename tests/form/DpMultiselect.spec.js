@@ -111,7 +111,7 @@ describe('DpMultiselect', () => {
       ['multiple select', [objectOptions[0]], true],
     ])('is valid on mount when a required %s is pre-filled', (_, value, multiple) => {
       const wrapper = mount(DpMultiselect, {
-        props: { options: objectOptions, required: true, value, multiple },
+        props: { options: objectOptions, required: true, modelValue: value, multiple },
       })
 
       expect(wrapper.attributes('data-dp-validate-is-valid')).toBe('true')
@@ -119,7 +119,7 @@ describe('DpMultiselect', () => {
 
     it('is invalid on mount when a required multiselect with options is empty', () => {
       const wrapper = mount(DpMultiselect, {
-        props: { options: objectOptions, required: true, value: null },
+        props: { options: objectOptions, required: true, modelValue: null },
       })
 
       expect(wrapper.attributes('data-dp-validate-is-valid')).toBe('false')
@@ -127,7 +127,7 @@ describe('DpMultiselect', () => {
 
     it('is valid on mount when a required multiselect has no options', () => {
       const wrapper = mount(DpMultiselect, {
-        props: { options: [], required: true, value: null },
+        props: { options: [], required: true, modelValue: null },
       })
 
       expect(wrapper.attributes('data-dp-validate-is-valid')).toBe('true')

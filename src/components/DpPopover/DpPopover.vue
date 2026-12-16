@@ -23,7 +23,7 @@
       v-on-click-outside="[close, { ignore: [trigger] }]"
       :aria-label="panelLabel"
       :data-cy="dataCy !== '' ? `${dataCy}:panel` : null"
-      class="absolute left-0 top-0 z-flyout bg-surface shadow-md text-left outline-4 outline-offset-0 outline-transparent focus-visible:outline-interactive-hover/50"
+      class="fixed z-flyout bg-surface shadow-md text-left outline-4 outline-offset-0 outline-transparent focus-visible:outline-interactive-hover/50"
       role="dialog"
       tabindex="-1"
       @keydown.esc.stop.prevent="closeAndFocusTrigger"
@@ -111,13 +111,10 @@ type PopoverVariant = 'outline' | 'subtle'
 
 // The subtle border is transparent, so both variants have the same size
 const BASE_CLASSES = 'inline-flex cursor-pointer items-center rounded-md border px-1.5 py-0.5 text-xs text-interactive outline-4 outline-offset-0 outline-transparent hover:bg-interactive-subtle-hover focus-visible:outline-interactive-hover/50 aria-expanded:bg-interactive-subtle-active'
-//const BASE_CLASSES = 'inline-flex cursor-pointer items-center rounded-md text-xs text-interactive outline-4 outline-offset-0 outline-transparent focus-visible:outline-interactive-hover/50'
 
 const VARIANT_CLASSES: Record<PopoverVariant, string> = {
   outline: 'border-interactive',
   subtle: 'border-transparent',
-  //outline: `${BASE_CLASSES} px-1.5 py-0.5 border border-interactive hover:bg-interactive-subtle-hover aria-expanded:bg-interactive-subtle-active`,
- // subtle: `${BASE_CLASSES} border border-transparent hover:text-interactive-hover`,
 }
 
 // Distance between trigger and panel, and minimal distance to the viewport edge (in px)
@@ -246,7 +243,7 @@ const updatePosition = async (): Promise<void> => {
   const { x, y, middlewareData } = await computePosition(trigger.value, panelEl, {
     middleware: [offset(OFFSET), ...getMiddleware()],
     placement: 'bottom-start',
-    strategy: 'fixed', //ToDo: absolute
+    strategy: 'fixed',
   })
 
   // The panel may have been closed or replaced while the position was computed
@@ -278,14 +275,6 @@ watch(isOpen, async (open) => {
 
   if (trigger.value && panel.value) {
     stopAutoUpdate = autoUpdate(trigger.value, panel.value, updatePosition)
-
-    /*
-     * The panel is teleported away from the trigger, so keyboard and screen reader users have to be moved into it.
-     * Its position is computed asynchronously, so it is still at the top of the page here. Without `preventScroll`,
-     * the browser would scroll the page there.
-     */
-    //ToDo: panel.value.focus({ preventScroll: true })
-
 
     // The panel is teleported away from the trigger, so keyboard and screen reader users have to be moved into it
     panel.value.focus()

@@ -13,6 +13,7 @@ vi.mock('@floating-ui/dom', () => ({
   }),
   computePosition: floating.computePosition,
   flip: vi.fn(),
+  hide: vi.fn(),
   offset: vi.fn(),
   shift: vi.fn(),
 }))
@@ -34,7 +35,7 @@ describe('DpPopover', () => {
   }
 
   beforeEach(() => {
-    floating.computePosition.mockResolvedValue({ x: 10, y: 20 })
+    floating.computePosition.mockResolvedValue({ x: 10, y: 20, middlewareData: {} })
   })
 
   afterEach(() => {
@@ -206,7 +207,7 @@ describe('DpPopover', () => {
     await nextTick()
     expect(panel()).toBeNull()
 
-    resolvePosition({ x: 10, y: 20 })
+    resolvePosition({ x: 10, y: 20, middlewareData: {} })
     await flushPromises()
 
     expect(unhandled).not.toHaveBeenCalled()
@@ -216,7 +217,7 @@ describe('DpPopover', () => {
   it('does not apply an old position to a panel that was opened again', async () => {
     let resolveFirst
     floating.computePosition.mockReturnValueOnce(new Promise(resolve => { resolveFirst = resolve }))
-    floating.computePosition.mockResolvedValue({ x: 30, y: 40 })
+    floating.computePosition.mockResolvedValue({ x: 30, y: 40, middlewareData: {} })
 
     wrapper = mountPopover()
     await open()
@@ -224,7 +225,7 @@ describe('DpPopover', () => {
     await open()
     await flushPromises()
 
-    resolveFirst({ x: 10, y: 20 })
+    resolveFirst({ x: 10, y: 20, middlewareData: {} })
     await flushPromises()
 
     expect(panel().style.left).toBe('30px')

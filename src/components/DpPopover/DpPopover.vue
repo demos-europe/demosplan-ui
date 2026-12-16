@@ -275,7 +275,6 @@ watch(isOpen, async (open) => {
 
   if (trigger.value && panel.value) {
     stopAutoUpdate = autoUpdate(trigger.value, panel.value, updatePosition)
-
     // The panel is teleported away from the trigger, so keyboard and screen reader users have to be moved into it
     panel.value.focus()
   }

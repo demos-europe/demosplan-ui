@@ -44,17 +44,17 @@ describe('DpPopover', () => {
   })
 
   describe('close button', () => {
-    const closeButton = () => panel().querySelector('[aria-label="close"]')
+    const closeButton = () => panel().querySelector('[data-cy="popover:close"]')
 
     it('is not rendered by default', async () => {
-      wrapper = mountPopover()
+      wrapper = mountPopover({ dataCy: 'popover' })
       await open()
 
       expect(closeButton()).toBeNull()
     })
 
     it('closes the panel and moves the focus to the trigger if closeButton is set', async () => {
-      wrapper = mountPopover({ closeButton: true })
+      wrapper = mountPopover({ closeButton: true, dataCy: 'popover' })
       await open()
 
       closeButton().click()

@@ -31,7 +31,7 @@
     >
       <button
         v-if="closeButton"
-        aria-label="close"
+        :aria-label="de.window.close"
         class="btn--blank o-link--default block ml-auto mr-2 mt-2"
         :data-cy="`${dataCy}:close`"
         type="button"
@@ -52,6 +52,7 @@
 <script setup lang="ts">
 import { autoUpdate, computePosition, flip, hide, type Middleware, offset, shift } from '@floating-ui/dom'
 import { nextTick, onBeforeUnmount, type PropType, ref, useId, watch } from 'vue'
+import { de } from '~/components/shared/translations'
 import DpIcon from '~/components/DpIcon'
 import { vOnClickOutside } from '@vueuse/components'
 

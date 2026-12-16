@@ -75,6 +75,8 @@ export type PhosphorIconName =
   | 'file'
   | 'file-text'
   | 'file-xls'
+  | 'folder'
+  | 'folder-open'
   | 'folders'
   | 'highlighter'
   | 'hourglass'

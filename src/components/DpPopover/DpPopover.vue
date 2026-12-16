@@ -5,7 +5,7 @@
     :aria-controls="isOpen ? panelId : null"
     :aria-expanded="isOpen"
     :aria-label="ariaLabel"
-    :class="variantClasses"
+    :class="[BASE_CLASSES, VARIANT_CLASSES[variant]]"
     :data-cy="dataCy !== '' ? dataCy : null"
     aria-haspopup="dialog"
     type="button"
@@ -50,8 +50,8 @@
 </template>
 
 <script setup lang="ts">
-import { autoUpdate, computePosition, flip, offset, shift } from '@floating-ui/dom'
-import { computed, nextTick, onBeforeUnmount, type PropType, ref, useId, watch } from 'vue'
+import { autoUpdate, computePosition, flip, hide, type Middleware, offset, shift } from '@floating-ui/dom'
+import { nextTick, onBeforeUnmount, type PropType, ref, useId, watch } from 'vue'
 import DpIcon from '~/components/DpIcon'
 import { vOnClickOutside } from '@vueuse/components'
 
@@ -80,6 +80,17 @@ const props = defineProps({
     required: true,
   },
 
+  /**
+   * Element above which the panel must not be placed, e.g. a sticky header that would otherwise be covered.
+   * A function is resolved on every position update, for elements that do not exist yet when the popover renders.
+   * The panel then gets a maximum height, and it is hidden while its trigger is below the boundary.
+   */
+  topBoundary: {
+    type: [Object, Function] as PropType<HTMLElement | (() => HTMLElement | null | undefined) | null>,
+    required: false,
+    default: null,
+  },
+
   // Visual style of the trigger button. Layout classes can be passed with `class`.
   variant: {
     type: String as PropType<PopoverVariant>,
@@ -98,14 +109,16 @@ defineOptions({
 
 type PopoverVariant = 'outline' | 'subtle'
 
-const BASE_CLASSES = 'inline-flex cursor-pointer items-center rounded-md text-xs text-interactive outline-4 outline-offset-0 outline-transparent focus-visible:outline-interactive-hover/50'
+// The subtle border is transparent, so both variants have the same size
+const BASE_CLASSES = 'inline-flex cursor-pointer items-center rounded-md border px-1.5 py-0.5 text-xs text-interactive outline-4 outline-offset-0 outline-transparent hover:bg-interactive-subtle-hover focus-visible:outline-interactive-hover/50 aria-expanded:bg-interactive-subtle-active'
+//const BASE_CLASSES = 'inline-flex cursor-pointer items-center rounded-md text-xs text-interactive outline-4 outline-offset-0 outline-transparent focus-visible:outline-interactive-hover/50'
 
 const VARIANT_CLASSES: Record<PopoverVariant, string> = {
-  outline: `${BASE_CLASSES} px-1.5 py-0.5 border border-interactive hover:bg-interactive-subtle-hover aria-expanded:bg-interactive-subtle-active`,
-  subtle: `${BASE_CLASSES} border border-transparent hover:text-interactive-hover`,
+  outline: 'border-interactive',
+  subtle: 'border-transparent',
+  //outline: `${BASE_CLASSES} px-1.5 py-0.5 border border-interactive hover:bg-interactive-subtle-hover aria-expanded:bg-interactive-subtle-active`,
+ // subtle: `${BASE_CLASSES} border border-transparent hover:text-interactive-hover`,
 }
-
-const variantClasses = computed<string>(() => VARIANT_CLASSES[props.variant])
 
 // Distance between trigger and panel, and minimal distance to the viewport edge (in px)
 const OFFSET = 4
@@ -189,12 +202,40 @@ const handleKeydown = (event: KeyboardEvent): void => {
   }
 }
 
-/*
- * Below the trigger, flipped above if there is no space.
- * The panel is teleported out of scroll containers, so it is not clipped by them. It is positioned absolutely
- * relative to the page, so it moves together with the page when the page is scrolled. With fixed positioning,
- * it would only follow after the scroll event and flicker.
- */
+const resolveTopBoundary = (): HTMLElement | null => {
+  const boundary = typeof props.topBoundary === 'function' ? props.topBoundary() : props.topBoundary
+
+  return boundary ?? null
+}
+
+// Only the area below the bottom edge of the boundary is available, as if the viewport started there
+const getMiddleware = (): Middleware[] => {
+  const boundary = resolveTopBoundary()
+
+  if (!boundary) {
+    return [flip(), shift({ padding: VIEWPORT_PADDING })]
+  }
+
+  // Padding is measured from the edges of the boundary, so the area has to be passed in viewport coordinates
+  const top = Math.max(boundary.getBoundingClientRect().bottom, 0)
+  const detectOverflowOptions = {
+    boundary: {
+      x: 0,
+      y: top,
+      width: document.documentElement.clientWidth,
+      height: Math.max(window.innerHeight - top, 0),
+    },
+    padding: VIEWPORT_PADDING,
+  }
+
+  return [
+    flip(detectOverflowOptions),
+    shift(detectOverflowOptions),
+    hide(detectOverflowOptions),
+  ]
+}
+
+// Below the trigger, flipped above if there is no space. Fixed positioning avoids clipping by scroll containers.
 const updatePosition = async (): Promise<void> => {
   const panelEl = panel.value
 
@@ -202,10 +243,10 @@ const updatePosition = async (): Promise<void> => {
     return
   }
 
-  const { x, y } = await computePosition(trigger.value, panelEl, {
-    middleware: [offset(OFFSET), flip(), shift({ padding: VIEWPORT_PADDING })],
+  const { x, y, middlewareData } = await computePosition(trigger.value, panelEl, {
+    middleware: [offset(OFFSET), ...getMiddleware()],
     placement: 'bottom-start',
-    strategy: 'absolute',
+    strategy: 'fixed', //ToDo: absolute
   })
 
   // The panel may have been closed or replaced while the position was computed
@@ -215,6 +256,8 @@ const updatePosition = async (): Promise<void> => {
 
   panelEl.style.left = `${x}px`
   panelEl.style.top = `${y}px`
+  // Hidden instead of closed, so the focus inside the panel is kept until the trigger is visible again
+  panelEl.style.visibility = middlewareData.hide?.referenceHidden ? 'hidden' : ''
 }
 
 const stopTracking = (): void => {
@@ -235,12 +278,17 @@ watch(isOpen, async (open) => {
 
   if (trigger.value && panel.value) {
     stopAutoUpdate = autoUpdate(trigger.value, panel.value, updatePosition)
+
     /*
      * The panel is teleported away from the trigger, so keyboard and screen reader users have to be moved into it.
      * Its position is computed asynchronously, so it is still at the top of the page here. Without `preventScroll`,
      * the browser would scroll the page there.
      */
-    panel.value.focus({ preventScroll: true })
+    //ToDo: panel.value.focus({ preventScroll: true })
+
+
+    // The panel is teleported away from the trigger, so keyboard and screen reader users have to be moved into it
+    panel.value.focus()
   }
 })
 

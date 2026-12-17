@@ -29,6 +29,21 @@
       @keydown.esc.stop.prevent="closeAndFocusTrigger"
       @keydown.tab="handleTab"
     >
+      <button
+        v-if="closeButton"
+        :aria-label="de.window.close"
+        class="btn--blank o-link--default block ml-auto mr-2 mt-2"
+        :data-cy="`${dataCy}:close`"
+        type="button"
+        @click="closeAndFocusTrigger"
+      >
+        <dp-icon
+          aria-hidden="true"
+          icon="xmark"
+          size="large"
+          weight="bold"
+        />
+      </button>
       <slot />
     </div>
   </Teleport>
@@ -37,6 +52,8 @@
 <script setup lang="ts">
 import { autoUpdate, computePosition, flip, hide, type Middleware, offset, shift } from '@floating-ui/dom'
 import { nextTick, onBeforeUnmount, type PropType, ref, useId, watch } from 'vue'
+import { de } from '~/components/shared/translations'
+import DpIcon from '~/components/DpIcon'
 import { vOnClickOutside } from '@vueuse/components'
 
 const props = defineProps({
@@ -44,6 +61,12 @@ const props = defineProps({
   ariaLabel: {
     type: String,
     required: true,
+  },
+
+  closeButton: {
+    type: Boolean,
+    required: false,
+    default: false,
   },
 
   dataCy: {

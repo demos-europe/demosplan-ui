@@ -71,6 +71,28 @@ describe('DpPopover', () => {
     wrapper = null
   })
 
+  describe('close button', () => {
+    const closeButton = (): HTMLElement | null => panel()!.querySelector<HTMLElement>('[data-cy="popover:close"]')
+
+    it('is not rendered by default', async () => {
+      wrapper = mountPopover({ dataCy: 'popover' })
+      await open()
+
+      expect(closeButton()).toBeNull()
+    })
+
+    it('closes the panel and moves the focus to the trigger if closeButton is set', async () => {
+      wrapper = mountPopover({ closeButton: true, dataCy: 'popover' })
+      await open()
+
+      closeButton()!.click()
+      await nextTick()
+
+      expect(panel()).toBeNull()
+      expect(document.activeElement).toBe(triggerButton().element)
+    })
+  })
+
   it('renders the subtle trigger without a visible border', () => {
     wrapper = mountPopover({ variant: 'subtle' })
 

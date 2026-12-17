@@ -125,7 +125,6 @@ const VIEWPORT_PADDING = 8
 const isOpen = ref<boolean>(false)
 const panel = ref<HTMLElement | null>(null)
 const panelId = `popover-${useId()}`
-// Inside a modal dialog everything outside of the dialog is inert, so the panel has to stay within the dialog
 const teleportTarget = ref<HTMLElement | string>('body')
 const trigger = ref<HTMLElement | null>(null)
 
@@ -135,9 +134,23 @@ const close = (): void => {
   isOpen.value = false
 }
 
+/*
+ * Inside a modal dialog everything outside of the dialog is inert, and a fixed ancestor (e.g. a fullscreen view)
+ * stacks above the panel's z-index, so the panel has to stay within the nearest of them
+ */
+const getTeleportTarget = (): HTMLElement | string => {
+  for (let node = trigger.value?.parentElement; node && node !== document.body; node = node.parentElement) {
+    if (node.tagName === 'DIALOG' || getComputedStyle(node).position === 'fixed') {
+      return node
+    }
+  }
+
+  return 'body'
+}
+
 const toggle = (): void => {
   if (!isOpen.value) {
-    teleportTarget.value = trigger.value?.closest('dialog') ?? 'body'
+    teleportTarget.value = getTeleportTarget()
   }
 
   isOpen.value = !isOpen.value

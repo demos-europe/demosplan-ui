@@ -17,6 +17,7 @@ Since v0.0.10, this Changelog is formatted according to the [Common Changelog][c
 ### Fixed
 - ([#1664](https://github.com/demos-europe/demosplan-ui/pull/1664)) DpMultiselect: Fix pre-filled required fields failing validation until changed ([@hwiem](https://github.com/hwiem))
 - ([#1671](https://github.com/demos-europe/demosplan-ui/pull/1671)) DpTreeList: Fix aria-label on the expand/collapse button of single elements ([@hwiem](https://github.com/hwiem))
+- ([#1674](https://github.com/demos-europe/demosplan-ui/pull/1674)) DpPopover: Fix panel opening behind fullscreen views ([@hwiem](https://github.com/hwiem))
 
 ### Removed
 - ([#1658](https://github.com/demos-europe/demosplan-ui/pull/1658)) BREAKING: Remove deprecated VPopover, use DpPopover instead ([@hwiem](https://github.com/hwiem))

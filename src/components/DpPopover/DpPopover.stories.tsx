@@ -66,11 +66,3 @@ export const Subtle: Story = {
         variant: 'subtle'
     }
 }
-
-export const Subtle: Story = {
-    args: {
-        ariaLabel: 'Show more',
-        panelLabel: 'Popover title',
-        variant: 'subtle'
-    }
-}

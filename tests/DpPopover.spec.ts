@@ -225,6 +225,24 @@ describe('DpPopover', () => {
     dialog.remove()
   })
 
+  it('keeps the panel within a fixed ancestor of the trigger, so it is not covered by it', async () => {
+    const fullscreen = document.createElement('div')
+    fullscreen.style.position = 'fixed'
+    document.body.appendChild(fullscreen)
+    wrapper = mount(DpPopover, {
+      attachTo: fullscreen,
+      props: { ariaLabel: 'Show more', panelLabel: 'Details' },
+      slots: { default: '<p>Content</p>', trigger: '+5' },
+    })
+    await open()
+
+    expect(panel()!.parentElement).toBe(fullscreen)
+
+    wrapper!.unmount()
+    wrapper = null
+    fullscreen.remove()
+  })
+
   it('puts the panel into the body without a dialog around the trigger', async () => {
     wrapper = mountPopover()
     await open()

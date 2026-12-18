@@ -4,11 +4,19 @@ Since v0.0.10, this Changelog is formatted according to the [Common Changelog][c
 
 ## Unreleased
 
+## v0.43.0 - 2026-12-18
+
+### Changed
+- ([#1675](https://github.com/demos-europe/demosplan-ui/pull/1675)) DpTreeList: Use vue 3 v-model for the expand/collapse toggle ([@hwiem](https://github.com/hwiem))
+- ([#1668](https://github.com/demos-europe/demosplan-ui/pull/1668)) BREAKING: DpEditor: use `modelValue`/`update:modelValue` instead of `value`/`input` ([@hwiem](https://github.com/hwiem))
+- ([#1662](https://github.com/demos-europe/demosplan-ui/pull/1662)) BREAKING: DpMultiselect: use `modelValue`/`update:modelValue` instead of `value`/`input` ([@hwiem](https://github.com/hwiem))
+- Dependency updates:
+  - vite from 8.3.5 to 8.4.4
+
 ## v0.42.0 - 2026-12-17
 
 ### Changed
 - ([#1661](https://github.com/demos-europe/demosplan-ui/pull/1661)) DpTreeList: react to changes of the options prop ([@sakutademos](https://github.com/sakutademos))
-- ([#1675](https://github.com/demos-europe/demosplan-ui/pull/1675)) DpTreeList: Use vue 3 v-model for the expand/collapse toggle ([@hwiem](https://github.com/hwiem))
 
 ### Added
 - ([#1661](https://github.com/demos-europe/demosplan-ui/pull/1661)) DpIcon: Add `file-text` icon ([@sakutademos](https://github.com/sakutademos))
@@ -16,10 +24,6 @@ Since v0.0.10, this Changelog is formatted according to the [Common Changelog][c
 - ([#1663](https://github.com/demos-europe/demosplan-ui/pull/1663)) obscureHtml: Add util that renders `<dp-obscure>` tags in an html string like DpObscure ([@mussbach](https://github.com/mussbach))
 - ([#1658](https://github.com/demos-europe/demosplan-ui/pull/1658)) DpPopover: Add variant `subtle` ([@hwiem](https://github.com/hwiem))
 - ([#1658](https://github.com/demos-europe/demosplan-ui/pull/1658)) DpPopover: Add prop `topBoundary` to keep the panel below a sticky element ([@hwiem](https://github.com/hwiem))
-
-### Changed
-- ([#1668](https://github.com/demos-europe/demosplan-ui/pull/1668)) BREAKING: DpEditor: use `modelValue`/`update:modelValue` instead of `value`/`input` ([@hwiem](https://github.com/hwiem))
-- ([#1662](https://github.com/demos-europe/demosplan-ui/pull/1662)) BREAKING: DpMultiselect: use `modelValue`/`update:modelValue` instead of `value`/`input` ([@hwiem](https://github.com/hwiem))
 
 ### Fixed
 - ([#1664](https://github.com/demos-europe/demosplan-ui/pull/1664)) DpMultiselect: Fix pre-filled required fields failing validation until changed ([@hwiem](https://github.com/hwiem))

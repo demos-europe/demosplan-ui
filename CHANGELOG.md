@@ -4,6 +4,11 @@ Since v0.0.10, this Changelog is formatted according to the [Common Changelog][c
 
 ## Unreleased
 
+### Added
+- ([#1677](https://github.com/demos-europe/demosplan-ui/pull/1677)) ([@rafelddemos](https://github.com/rafelddemos))
+  - DpInlineNotification: Add type `ai` with `message-ai` color tokens
+  - DpBadge: Add color `ai` and prop `iconWeight`
+
 ## v0.43.0 - 2026-12-18
 
 ### Changed

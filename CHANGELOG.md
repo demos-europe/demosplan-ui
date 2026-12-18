@@ -15,6 +15,7 @@ Since v0.0.10, this Changelog is formatted according to the [Common Changelog][c
 - ([#1658](https://github.com/demos-europe/demosplan-ui/pull/1658)) DpPopover: Add prop `topBoundary` to keep the panel below a sticky element ([@hwiem](https://github.com/hwiem))
 
 ### Changed
+- ([#1668](https://github.com/demos-europe/demosplan-ui/pull/1668)) BREAKING: DpEditor: use `modelValue`/`update:modelValue` instead of `value`/`input` ([@hwiem](https://github.com/hwiem))
 - ([#1662](https://github.com/demos-europe/demosplan-ui/pull/1662)) BREAKING: DpMultiselect: use `modelValue`/`update:modelValue` instead of `value`/`input` ([@hwiem](https://github.com/hwiem))
 
 ### Fixed

@@ -202,6 +202,23 @@
               "$type": "color"
             }
           },
+          "ai": {
+            "DEFAULT": {
+              "$description": "Text color to communicate AI-generated content within system feedback components.",
+              "value": "{color.palette.purple.dark-2}",
+              "$type": "color"
+            },
+            "icon": {
+              "$description": "Icon color to communicate AI-generated content within system feedback components.",
+              "value": "{color.palette.purple.dark-2}",
+              "$type": "color"
+            },
+            "interactive": {
+              "$description": "Color for interactive text to communicate AI-generated content within system feedback components.",
+              "value": "{color.palette.purple.dark-1}",
+              "$type": "color"
+            }
+          },
           "debug": {
             "DEFAULT": {
               "$description": "Text color to communicate information for debugging purposes within system feedback components.",
@@ -343,6 +360,11 @@
             "value": "{color.palette.green.light-3}",
             "$type": "color"
           },
+          "ai": {
+            "$description": "Background color to communicate AI-generated content within system feedback components.",
+            "value": "{color.palette.purple.light-4}",
+            "$type": "color"
+          },
           "debug": {
             "$description": "Background color to communicate information for debugging purposes within system feedback components.",
             "value": "{color.palette.purple.light-3}",
@@ -458,6 +480,11 @@
           "success": {
             "$description": "Border color to communicate successful state change within system feedback components.",
             "value": "{color.palette.green.light-1}",
+            "$type": "color"
+          },
+          "ai": {
+            "$description": "Border color to communicate AI-generated content within system feedback components.",
+            "value": "{color.palette.purple.base}",
             "$type": "color"
           },
           "debug": {
@@ -641,6 +668,34 @@
           },
           "text": {
             "value": "{color.palette.green.dark-2}",
+            "themeable": true,
+            "$type": "color"
+          }
+        },
+        "ai": {
+          "$description": "Use these colors to communicate AI-generated content.",
+          "bg": {
+            "value": "{color.palette.purple.light-4}",
+            "themeable": true,
+            "$type": "color"
+          },
+          "border": {
+            "value": "{color.palette.purple.base}",
+            "themeable": true,
+            "$type": "color"
+          },
+          "fill": {
+            "value": "{color.palette.purple.dark-2}",
+            "themeable": true,
+            "$type": "color"
+          },
+          "interactive": {
+            "value": "{color.palette.purple.dark-1}",
+            "themeable": true,
+            "$type": "color"
+          },
+          "text": {
+            "value": "{color.palette.purple.dark-2}",
             "themeable": true,
             "$type": "color"
           }

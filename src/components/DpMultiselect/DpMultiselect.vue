@@ -33,9 +33,9 @@
     :data-cy="dataCy"
     :data-dp-validate-error-fieldname="dataDpValidateErrorFieldname"
     :internal-search="useDefaultSearch"
-    :model-value="value"
+    :model-value="modelValue"
     @close="newVal => $emit('close', newVal)"
-    @update:model-value="newVal => $emit('input', newVal)"
+    @update:model-value="newVal => $emit('update:modelValue', newVal)"
     @open="newVal => $emit('open', newVal)"
     @remove="newVal => $emit('remove', newVal)"
     @search-change="newVal => $emit('search-change', newVal)"
@@ -81,7 +81,7 @@
           <button
             class="btn--blank weight--bold u-ph-0_5 u-pv-0_25"
             :data-cy="`${dataCy}-select-all`"
-            :disabled="disabled || value.length === options.length"
+            :disabled="disabled || modelValue.length === options.length"
             type="button"
             @click="$emit('selectAll', options)"
             v-text="translations.selectAll"
@@ -90,7 +90,7 @@
           <button
             class="btn--blank weight--bold u-ph-0_5 u-pv-0_25"
             :data-cy="`${dataCy}-deselect-all`"
-            :disabled="disabled || value.length === 0"
+            :disabled="disabled || modelValue.length === 0"
             type="button"
             @click="$emit('deselectAll')"
             v-text="translations.deselectAll"
@@ -108,6 +108,8 @@ import VueMultiselect from 'vue-multiselect'
 
 export default {
   name: 'DpMultiselect',
+
+  compatConfig: { COMPONENT_V_MODEL: false },
 
   components: {
     VueMultiselect,
@@ -413,7 +415,7 @@ export default {
      * For single selection (multiple=false): string, number, or object.
      * For multiple selection (multiple=true): array.
      */
-    value: {
+    modelValue: {
       type: [String, Number, Array, Object],
       required: false,
       default: '',
@@ -428,7 +430,6 @@ export default {
 
   emits: [
     'close',
-    'input',
     'open',
     'remove',
     'search-change',
@@ -436,6 +437,7 @@ export default {
     'selectAll',
     'tag',
     'deselectAll',
+    'update:modelValue',
   ],
 
   data () {

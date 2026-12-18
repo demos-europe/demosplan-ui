@@ -32,7 +32,7 @@ const dpValidateMultiselectDirective = {
 // No dropdown options => nothing to choose from, so the field counts as valid
 function setValidity (component) {
   const hasOptions = component.groupValues ? component.options.some(group => group[component.groupValues].length > 0) : component.options.length > 0
-  const isValid = !hasOptions ? true : checkValue(component.value)
+  const isValid = !hasOptions ? true : checkValue(component.modelValue)
 
   component.$el.setAttribute('data-dp-validate-is-valid', isValid)
 }

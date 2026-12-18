@@ -5,6 +5,7 @@
       aria-hidden="true"
       :icon="icon"
       :size="iconSize"
+      :weight="iconWeight"
     />
     <span v-text="text" />
   </span>
@@ -12,10 +13,10 @@
 
 <script setup lang="ts">
 import { computed, PropType } from 'vue'
-import { IconName, IconSize } from '../../../types'
+import { IconName, IconSize, IconWeight } from '../../../types'
 import DpIcon from '~/components/DpIcon/DpIcon.vue'
 
-type BadgeColor = 'confirm' | 'default' | 'error' | 'info' | 'warning'
+type BadgeColor = 'ai' | 'confirm' | 'default' | 'error' | 'info' | 'warning'
 type BadgeSize = 'smaller' | 'small' | 'medium' | 'large'
 
 const props = defineProps({
@@ -23,7 +24,7 @@ const props = defineProps({
     type: String as PropType<BadgeColor>,
     required: false,
     default: 'default',
-    validator: (prop: BadgeColor) => ['confirm', 'default', 'error', 'info', 'warning'].includes(prop),
+    validator: (prop: BadgeColor) => ['ai', 'confirm', 'default', 'error', 'info', 'warning'].includes(prop),
   },
 
   /**
@@ -33,6 +34,13 @@ const props = defineProps({
     type: String as PropType<IconName | ''>,
     required: false,
     default: '',
+  },
+
+  iconWeight: {
+    type: String as PropType<IconWeight>,
+    required: false,
+    default: 'regular',
+    validator: (prop: IconWeight) => ['light', 'regular', 'bold', 'fill'].includes(prop),
   },
 
   size: {
@@ -50,6 +58,7 @@ const props = defineProps({
 
 const colorClasses = computed(() => {
   const cssClassMap: Record<BadgeColor, string> = {
+    ai: 'text-message-ai bg-message-ai',
     default: 'text-default bg-surface-medium',
     confirm: 'text-message-success bg-message-success',
     info: 'text-message-info bg-message-info',

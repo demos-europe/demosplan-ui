@@ -6,6 +6,7 @@ Since v0.0.10, this Changelog is formatted according to the [Common Changelog][c
 
 ### Changed
 - ([#1661](https://github.com/demos-europe/demosplan-ui/pull/1661)) DpTreeList: react to changes of the options prop ([@sakutademos](https://github.com/sakutademos))
+- ([#1675](https://github.com/demos-europe/demosplan-ui/pull/1675)) DpTreeList: Use vue 3 v-model for the expand/collapse toggle ([@hwiem](https://github.com/hwiem))
 
 ### Added
 - ([#1661](https://github.com/demos-europe/demosplan-ui/pull/1661)) DpIcon: Add `file-text` icon ([@sakutademos](https://github.com/sakutademos))

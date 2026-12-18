@@ -5,7 +5,7 @@ interface IDpEditor {
     routes: object
     toolbarItems: object
     tusEndpoint: string
-    value: string
+    modelValue: string
 }
 
 const meta: Meta<typeof DpEditor> = {
@@ -28,7 +28,7 @@ type Story = StoryObj<IDpEditor>
 
 export const Default: Story = {
     args: {
-        value: ''
+        modelValue: ''
     },
     argTypes: {}
 }
@@ -48,7 +48,7 @@ export const Extended: Story = {
             table: true
         },
         tusEndpoint: 'tusEndpointPath',
-        value: '',
+        modelValue: '',
     },
     render: (args) => ({
         components: {

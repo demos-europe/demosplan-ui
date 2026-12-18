@@ -3,7 +3,7 @@ import DpMultiselect from './'
 
 interface IDpMultiselect {
   options: any[]
-  value: any
+  modelValue: any
   trackBy?: string
   multiple?: boolean
   allowEmpty?: boolean
@@ -12,7 +12,7 @@ interface IDpMultiselect {
   selectionControls?: boolean
   required?: boolean
   label?: string
-  'input': (value: any) => void
+  'update:modelValue': (value: any) => void
   'close': () => void
   'open': () => void
   'remove': (value: any) => void
@@ -36,13 +36,13 @@ const meta: Meta<typeof DpMultiselect> = {
   render: (args) => ({
     components: { DpMultiselect },
     setup() {
-      const { value, ...otherArgs } = args
+      const { modelValue, ...otherArgs } = args
 
       // Handle input changes (selection)
       const inputHandler = (newVal) => {
-        args.input(newVal)
+        args['update:modelValue'](newVal)
         // For Storybook controls to work with selection
-        args.value = newVal
+        args.modelValue = newVal
       }
 
       // Handle select all action
@@ -52,7 +52,7 @@ const meta: Meta<typeof DpMultiselect> = {
 
         // Set the value to all options
         if (args.multiple) {
-          args.value = [...args.options];
+          args.modelValue = [...args.options];
         }
       }
 
@@ -62,12 +62,12 @@ const meta: Meta<typeof DpMultiselect> = {
         args['deselectAll']()
 
         // Clear the value
-        args.value = args.multiple ? [] : ''
+        args.modelValue = args.multiple ? [] : ''
       }
 
       return {
         args,
-        value,
+        modelValue,
         otherArgs,
         inputHandler,
         selectAllHandler,
@@ -78,7 +78,7 @@ const meta: Meta<typeof DpMultiselect> = {
       <div>
         <dp-multiselect
           :options="args.options"
-          :value="args.value"
+          :model-value="args.modelValue"
           :track-by="args.trackBy"
           :multiple="args.multiple"
           :allow-empty="args.allowEmpty"
@@ -87,7 +87,7 @@ const meta: Meta<typeof DpMultiselect> = {
           :selection-controls="args.selectionControls"
           :label="args.label"
           :required="args.required"
-          @input="inputHandler"
+          @update:model-value="inputHandler"
           @close="args.close"
           @open="args.open"
           @remove="args.remove"
@@ -110,12 +110,12 @@ export const Default: Story = {
       { id: 2, name: 'Second Option' },
       { id: 3, name: 'Third Option' }
     ],
-    value: { id: 2, name: 'Second Option' },
+    modelValue: { id: 2, name: 'Second Option' },
     trackBy: 'id',
     label: 'name'
   },
   argTypes: {
-    'input': { action: 'input' },
+    'update:modelValue': { action: 'update:modelValue' },
     'select': { action: 'select' }
   },
   parameters: {
@@ -130,12 +130,12 @@ export const Default: Story = {
 export const MultipleSelection: Story = {
   args: {
     options: ['Option 1', 'Option 2', 'Option 3', 'Option 4', 'Option 5'],
-    value: ['Option 1', 'Option 3'],
+    modelValue: ['Option 1', 'Option 3'],
     multiple: true,
     closeOnSelect: false
   },
   argTypes: {
-    'input': { action: 'input' },
+    'update:modelValue': { action: 'update:modelValue' },
     'select': { action: 'select' },
     'remove': { action: 'remove' }
   },
@@ -151,12 +151,12 @@ export const MultipleSelection: Story = {
 export const WithSelectionControls: Story = {
   args: {
     options: ['Option 1', 'Option 2', 'Option 3', 'Option 4', 'Option 5'],
-    value: ['Option 2'],
+    modelValue: ['Option 2'],
     multiple: true,
     selectionControls: true
   },
   argTypes: {
-    'input': { action: 'input' },
+    'update:modelValue': { action: 'update:modelValue' },
     'selectAll': { action: 'selectAll' },
     'deselectAll': { action: 'deselectAll' }
   },

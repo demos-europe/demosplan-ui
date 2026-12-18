@@ -111,7 +111,7 @@ describe('DpMultiselect', () => {
       ['multiple select', [objectOptions[0]], true],
     ])('is valid on mount when a required %s is pre-filled', (_, value, multiple) => {
       const wrapper = mount(DpMultiselect, {
-        props: { options: objectOptions, required: true, value, multiple },
+        props: { options: objectOptions, required: true, modelValue: value, multiple },
       })
 
       expect(wrapper.attributes('data-dp-validate-is-valid')).toBe('true')
@@ -119,7 +119,7 @@ describe('DpMultiselect', () => {
 
     it('is invalid on mount when a required multiselect with options is empty', () => {
       const wrapper = mount(DpMultiselect, {
-        props: { options: objectOptions, required: true, value: null },
+        props: { options: objectOptions, required: true, modelValue: null },
       })
 
       expect(wrapper.attributes('data-dp-validate-is-valid')).toBe('false')
@@ -127,10 +127,38 @@ describe('DpMultiselect', () => {
 
     it('is valid on mount when a required multiselect has no options', () => {
       const wrapper = mount(DpMultiselect, {
-        props: { options: [], required: true, value: null },
+        props: { options: [], required: true, modelValue: null },
       })
 
       expect(wrapper.attributes('data-dp-validate-is-valid')).toBe('true')
+    })
+
+    it('marks a required field valid once modelValue is set', async () => {
+      const wrapper = mount(DpMultiselect, {
+        props: {
+          modelValue: '',
+          options: stringOptions,
+          required: true,
+        },
+      })
+
+      await wrapper.setProps({ modelValue: 'Option 1' })
+
+      expect(wrapper.attributes('data-dp-validate-is-valid')).toBe('true')
+    })
+
+    it('marks a required field invalid once modelValue is cleared', async () => {
+      const wrapper = mount(DpMultiselect, {
+        props: {
+          modelValue: 'Option 1',
+          options: stringOptions,
+          required: true,
+        },
+      })
+
+      await wrapper.setProps({ modelValue: '' })
+
+      expect(wrapper.attributes('data-dp-validate-is-valid')).toBe('false')
     })
   })
 
@@ -139,7 +167,7 @@ describe('DpMultiselect', () => {
       const wrapper = mount(DpMultiselect, {
         props: {
           options: stringOptions,
-          value: [],
+          modelValue: [],
           multiple: true,
         },
       })
@@ -152,7 +180,7 @@ describe('DpMultiselect', () => {
       const wrapper = mount(DpMultiselect, {
         props: {
           options: stringOptions,
-          value: [],
+          modelValue: [],
           multiple: true,
           selectionControls: true,
         },
@@ -166,7 +194,7 @@ describe('DpMultiselect', () => {
       const wrapper = mount(DpMultiselect, {
         props: {
           options: stringOptions,
-          value: stringOptions,
+          modelValue: stringOptions,
           multiple: true,
           selectionControls: true,
         },
@@ -181,7 +209,7 @@ describe('DpMultiselect', () => {
       const wrapper = mount(DpMultiselect, {
         props: {
           options: stringOptions,
-          value: ['Option 1'],
+          modelValue: ['Option 1'],
           multiple: true,
           selectionControls: true,
         },
@@ -196,7 +224,7 @@ describe('DpMultiselect', () => {
       const wrapper = mount(DpMultiselect, {
         props: {
           options: stringOptions,
-          value: [],
+          modelValue: [],
           multiple: true,
           selectionControls: true,
         },
@@ -211,7 +239,7 @@ describe('DpMultiselect', () => {
       const wrapper = mount(DpMultiselect, {
         props: {
           options: stringOptions,
-          value: ['Option 1'],
+          modelValue: ['Option 1'],
           multiple: true,
           selectionControls: true,
         },
@@ -226,7 +254,7 @@ describe('DpMultiselect', () => {
       const wrapper = mount(DpMultiselect, {
         props: {
           options: stringOptions,
-          value: [],
+          modelValue: [],
           multiple: true,
           selectionControls: true,
         },
@@ -244,7 +272,7 @@ describe('DpMultiselect', () => {
       const wrapper = mount(DpMultiselect, {
         props: {
           options: stringOptions,
-          value: ['Option 1'],
+          modelValue: ['Option 1'],
           multiple: true,
           selectionControls: true,
         },
@@ -261,7 +289,7 @@ describe('DpMultiselect', () => {
       const wrapper = mount(DpMultiselect, {
         props: {
           options: objectOptions,
-          value: [],
+          modelValue: [],
           trackBy: 'id',
           label: 'name',
           multiple: true,
@@ -279,7 +307,7 @@ describe('DpMultiselect', () => {
       const wrapper = mount(DpMultiselect, {
         props: {
           options: ['A', 'B', 'C'],
-          value: [],
+          modelValue: [],
           multiple: true,
           selectionControls: true,
         },
@@ -287,7 +315,7 @@ describe('DpMultiselect', () => {
 
       expect(wrapper.find('[data-cy="multiselect-deselect-all"]').attributes('disabled')).toBeDefined()
 
-      await wrapper.setProps({ value: ['A'] })
+      await wrapper.setProps({ modelValue: ['A'] })
 
       expect(wrapper.find('[data-cy="multiselect-deselect-all"]').attributes('disabled')).toBeUndefined()
     })
@@ -296,7 +324,7 @@ describe('DpMultiselect', () => {
       const wrapper = mount(DpMultiselect, {
         props: {
           options: ['A', 'B', 'C'],
-          value: ['A'],
+          modelValue: ['A'],
           multiple: true,
           selectionControls: true,
         },
@@ -304,7 +332,7 @@ describe('DpMultiselect', () => {
 
       expect(wrapper.find('[data-cy="multiselect-select-all"]').attributes('disabled')).toBeUndefined()
 
-      await wrapper.setProps({ value: ['A', 'B', 'C'] })
+      await wrapper.setProps({ modelValue: ['A', 'B', 'C'] })
 
       expect(wrapper.find('[data-cy="multiselect-select-all"]').attributes('disabled')).toBeDefined()
     })
@@ -313,7 +341,7 @@ describe('DpMultiselect', () => {
       const wrapper = mount(DpMultiselect, {
         props: {
           options: ['A', 'B', 'C'],
-          value: ['A', 'B', 'C'],
+          modelValue: ['A', 'B', 'C'],
           multiple: true,
           selectionControls: true,
         },
@@ -321,7 +349,7 @@ describe('DpMultiselect', () => {
 
       expect(wrapper.find('[data-cy="multiselect-select-all"]').attributes('disabled')).toBeDefined()
 
-      await wrapper.setProps({ value: ['A'] })
+      await wrapper.setProps({ modelValue: ['A'] })
 
       expect(wrapper.find('[data-cy="multiselect-select-all"]').attributes('disabled')).toBeUndefined()
     })
@@ -330,7 +358,7 @@ describe('DpMultiselect', () => {
       const wrapper = mount(DpMultiselect, {
         props: {
           options: stringOptions,
-          value: [],
+          modelValue: [],
           multiple: true,
           selectionControls: true,
           dataCy: 'my-select',
@@ -404,7 +432,7 @@ describe('DpMultiselect', () => {
       const wrapper = mount(DpMultiselect, {
         props: {
           options: stringOptions,
-          value: [],
+          modelValue: [],
           multiple: true,
           selectionControls: true,
         },
@@ -421,7 +449,7 @@ describe('DpMultiselect', () => {
   })
 
   describe('Event Forwarding', () => {
-    it('emits input when vue-multiselect emits update:model-value', async () => {
+    it('emits update:modelValue when vue-multiselect emits update:model-value', async () => {
       const wrapper = mount(DpMultiselect, {
         props: { options: stringOptions },
       })
@@ -429,8 +457,8 @@ describe('DpMultiselect', () => {
       const multiselect = wrapper.findComponent({ name: 'VueMultiselect' })
       await multiselect.vm.$emit('update:model-value', 'Option 2')
 
-      expect(wrapper.emitted('input')).toHaveLength(1)
-      expect(wrapper.emitted('input')[0][0]).toBe('Option 2')
+      expect(wrapper.emitted('update:modelValue')).toHaveLength(1)
+      expect(wrapper.emitted('update:modelValue')[0][0]).toBe('Option 2')
     })
 
     it.each([
@@ -486,7 +514,7 @@ describe('DpMultiselect', () => {
       const wrapper = mount(DpMultiselect, {
         props: {
           options: stringOptions,
-          value: [],
+          modelValue: [],
           multiple: true,
           selectionControls: true,
           disabled: true,
@@ -519,7 +547,7 @@ describe('DpMultiselect', () => {
         props: {
           options: objectOptions,
           // TrackBy intentionally omitted - will use object reference equality
-          value: objectOptions[0],
+          modelValue: objectOptions[0],
         },
       })
 
@@ -532,7 +560,7 @@ describe('DpMultiselect', () => {
           options: stringOptions,
           selectionControls: true,
           multiple: false,
-          value: '',
+          modelValue: '',
         },
       })
 

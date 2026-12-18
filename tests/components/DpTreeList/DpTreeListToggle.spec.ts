@@ -29,39 +29,37 @@ describe('DpTreeListToggle', () => {
 
   describe('toggling', () => {
     it('emits the expanded state when a collapsed toggle is clicked', async () => {
-      const wrapper = createWrapper({ value: false })
+      const wrapper = createWrapper({ modelValue: false })
 
       await wrapper.find('button').trigger('click')
 
-      expect(wrapper.emitted('input')).toEqual([[true]])
       expect(wrapper.emitted('update:modelValue')).toEqual([[true]])
     })
 
     it('emits the collapsed state when an expanded toggle is clicked', async () => {
-      const wrapper = createWrapper({ value: true })
+      const wrapper = createWrapper({ modelValue: true })
 
       await wrapper.find('button').trigger('click')
 
-      expect(wrapper.emitted('input')).toEqual([[false]])
       expect(wrapper.emitted('update:modelValue')).toEqual([[false]])
     })
   })
 
   describe('icon', () => {
     it('shows a down arrow when collapsed', () => {
-      const wrapper = createWrapper({ value: false })
+      const wrapper = createWrapper({ modelValue: false })
 
       expect(wrapper.find('i').classes()).toContain('fa-angle-down')
     })
 
     it('shows an up arrow when expanded', () => {
-      const wrapper = createWrapper({ value: true })
+      const wrapper = createWrapper({ modelValue: true })
 
       expect(wrapper.find('i').classes()).toContain('fa-angle-up')
     })
 
     it.each([false, true])('uses the given icon class instead of the arrow (expanded: %s)', (value) => {
-      const wrapper = createWrapper({ iconClassProp: 'fa fa-folder', value })
+      const wrapper = createWrapper({ iconClassProp: 'fa fa-folder', modelValue: value })
 
       expect(wrapper.find('i').classes()).toEqual(['fa', 'fa-folder'])
     })
@@ -69,13 +67,13 @@ describe('DpTreeListToggle', () => {
 
   describe('element label', () => {
     it('offers to expand the element when collapsed', () => {
-      const wrapper = createWrapper({ value: false })
+      const wrapper = createWrapper({ modelValue: false })
 
       expect(wrapper.find('button').attributes('aria-label')).toBe(de.aria.expand.element)
     })
 
     it('offers to collapse the element when expanded', () => {
-      const wrapper = createWrapper({ value: true })
+      const wrapper = createWrapper({ modelValue: true })
 
       expect(wrapper.find('button').attributes('aria-label')).toBe(de.aria.collapse.element)
     })
@@ -83,13 +81,13 @@ describe('DpTreeListToggle', () => {
 
   describe('toggle all label', () => {
     it('offers to expand all elements when collapsed', () => {
-      const wrapper = createWrapper({ toggleAll: true, value: false })
+      const wrapper = createWrapper({ toggleAll: true, modelValue: false })
 
       expect(wrapper.find('button').attributes('aria-label')).toBe(de.aria.expand.all)
     })
 
     it('offers to collapse all elements when expanded', () => {
-      const wrapper = createWrapper({ toggleAll: true, value: true })
+      const wrapper = createWrapper({ toggleAll: true, modelValue: true })
 
       expect(wrapper.find('button').attributes('aria-label')).toBe(de.aria.collapse.all)
     })

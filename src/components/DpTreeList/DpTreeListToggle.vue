@@ -59,7 +59,7 @@ export default {
     label () {
       // Here, the relatively generic term "element" is chosen to keep the wording generic.
       const toggleAllLabel = this.value ? de.aria.collapse.all : de.aria.expand.all
-      const toggleLabel = this.value ? de.aria.collapse : de.aria.expand
+      const toggleLabel = this.value ? de.aria.collapse.element : de.aria.expand.element
 
       return this.toggleAll
         ? toggleAllLabel

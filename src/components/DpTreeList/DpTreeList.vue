@@ -113,6 +113,37 @@ import { dragHandleWidth } from './utils/constants'
 import { SelectionManager } from './utils/SelectionManager'
 import { Stickier } from '~/lib'
 
+const getDefaultOptions = () => ({
+  branchesSelectable: false,
+  leavesSelectable: false,
+  rootDraggable: false,
+  dragAcrossBranches: false,
+  dragBranches: false,
+  dragLeaves: false,
+  // Options that are directly bound to the instances of vuedraggable
+  draggable: {
+    /*
+     * The `handle` property is used both to style the handle and as a DOM hook for draggable,
+     * that's why it is noted with the leading dot here. This is to be refactored later.
+     */
+    handle: '.c-treelist__drag-handle',
+    ghostClass: 'c-treelist__node-ghost',
+    chosenClass: 'c-treelist__node-chosen',
+  },
+  checkboxIdentifier: {
+    branch: 'nodeSelected',
+    leaf: 'nodeSelected',
+  },
+  selectOn: {
+    childSelect: false,
+    parentSelect: false,
+  },
+  deselectOn: {
+    childDeselect: false,
+    parentDeselect: false,
+  },
+})
+
 export default {
   name: 'DpTreeList',
 
@@ -252,6 +283,14 @@ export default {
   },
 
   watch: {
+    // Drag options (e.g. dragLeaves) may change after mounting. The selection is kept.
+    options: {
+      handler () {
+        this.updateOptions()
+      },
+      deep: true,
+    },
+
     treeData: {
       handler(newData) {
         this.rebuildIndexesAndUpdateTree(newData)
@@ -262,6 +301,12 @@ export default {
   },
 
   methods: {
+    initOptions () {
+      this.opts = deepMerge(getDefaultOptions(), this.options)
+      this.selectionManager = new SelectionManager(this.opts)
+      this.rebuildIndexesAndUpdateTree(this.treeData)
+    },
+
     rebuildIndexesAndUpdateTree(treeData) {
       if (!this.selectionManager) {
         return
@@ -417,45 +462,17 @@ export default {
         this.$emit('node-selection-change', [])
       }
     },
+
+    // Unlike initOptions, this keeps the selection, because the existing selection manager is reused
+    updateOptions () {
+      this.opts = deepMerge(getDefaultOptions(), this.options)
+      this.selectionManager.setOptions(this.opts)
+      this.scheduleTreeUpdate()
+    },
   },
 
   mounted () {
-    const defaults = {
-      branchesSelectable: false,
-      leavesSelectable: false,
-      rootDraggable: false,
-      dragAcrossBranches: false,
-      dragBranches: false,
-      dragLeaves: false,
-      // Options that are directly bound to the instances of vuedraggable
-      draggable: {
-        /*
-         * The `handle` property is used both to style the handle and as a DOM hook for draggable,
-         * that's why it is noted with the leading dot here. This is to be refactored later.
-         */
-        handle: '.c-treelist__drag-handle',
-        ghostClass: 'c-treelist__node-ghost',
-        chosenClass: 'c-treelist__node-chosen',
-      },
-      checkboxIdentifier: {
-        branch: 'nodeSelected',
-        leaf: 'nodeSelected',
-      },
-      selectOn: {
-        childSelect: false,
-        parentSelect: false,
-      },
-      deselectOn: {
-        childDeselect: false,
-        parentDeselect: false,
-      },
-    }
-
-    this.opts = deepMerge(defaults, this.options)
-
-    this.selectionManager = new SelectionManager(this.opts)
-    this.rebuildIndexesAndUpdateTree(this.treeData)
-
+    this.initOptions()
     this.initFixedControls()
   },
 

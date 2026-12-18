@@ -425,6 +425,8 @@ import { v4 as uuid } from 'uuid'
 export default {
   name: 'DpEditor',
 
+  compatConfig: { COMPONENT_V_MODEL: false },
+
   components: {
     DpIcon,
     EditorContent,
@@ -617,15 +619,15 @@ export default {
       default: () => ([]),
     },
 
-    value: {
+    modelValue: {
       type: String,
       required: true,
     },
   },
 
   emits: [
-    'input',
     'transformObscureTag',
+    'update:modelValue',
   ],
 
   data () {
@@ -783,7 +785,7 @@ export default {
   },
 
   watch: {
-    value (newValue) {
+    modelValue (newValue) {
       if (!this.editor.focused && this.editor.getHTML() !== newValue) {
         this.currentValue = newValue
         this.editor.commands.setContent(newValue, false)
@@ -823,7 +825,7 @@ export default {
 
       this.editor.commands.setContent(newText)
       this.currentValue = newText
-      this.$emit('input', this.currentValue)
+      this.$emit('update:modelValue', this.currentValue)
     },
 
     collectExtensions () {
@@ -1208,7 +1210,7 @@ export default {
       this.currentValue = this.editor.getHTML()
       const isEmpty = (this.currentValue.split('<p>').join('').split('</p>').join('').trim()) === ''
 
-      this.$emit('input', isEmpty ? '' : this.currentValue)
+      this.$emit('update:modelValue', isEmpty ? '' : this.currentValue)
     },
 
     showLinkPrompt (_command, attrs) {
@@ -1254,7 +1256,7 @@ export default {
   },
 
   created () {
-    this.currentValue = this.value
+    this.currentValue = this.modelValue
     this.prepareInitText()
   },
 

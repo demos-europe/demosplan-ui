@@ -15,6 +15,9 @@ Since v0.0.10, this Changelog is formatted according to the [Common Changelog][c
 - ([#1658](https://github.com/demos-europe/demosplan-ui/pull/1658)) DpPopover: Add variant `subtle` ([@hwiem](https://github.com/hwiem))
 - ([#1658](https://github.com/demos-europe/demosplan-ui/pull/1658)) DpPopover: Add prop `topBoundary` to keep the panel below a sticky element ([@hwiem](https://github.com/hwiem))
 
+### Changed
+- ([#1668](https://github.com/demos-europe/demosplan-ui/pull/1668)) BREAKING: DpEditor: use `modelValue`/`update:modelValue` instead of `value`/`input` ([@hwiem](https://github.com/hwiem))
+
 ### Fixed
 - ([#1664](https://github.com/demos-europe/demosplan-ui/pull/1664)) DpMultiselect: Fix pre-filled required fields failing validation until changed ([@hwiem](https://github.com/hwiem))
 - ([#1671](https://github.com/demos-europe/demosplan-ui/pull/1671)) DpTreeList: Fix aria-label on the expand/collapse button of single elements ([@hwiem](https://github.com/hwiem))

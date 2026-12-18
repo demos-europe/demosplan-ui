@@ -18,8 +18,10 @@ import { de } from '~/components/shared/translations'
 export default {
   name: 'DpTreeListToggle',
 
+  compatConfig: { COMPONENT_V_MODEL: false },
+
   props: {
-    value: {
+    modelValue: {
       type: Boolean,
       required: false,
       default: false,
@@ -39,7 +41,6 @@ export default {
   },
 
   emits: [
-    'input',
     'update:modelValue',
   ],
 
@@ -49,7 +50,7 @@ export default {
      * This is somewhat messy but removes cruft from DpTreeListNode.
      */
     iconClass () {
-      const iconClasses = this.value ? 'fa-angle-up' : 'fa-angle-down'
+      const iconClasses = this.modelValue ? 'fa-angle-up' : 'fa-angle-down'
 
       return this.iconClassProp === ''
         ? ('font-size-large line-height--1 u-p-0_25 fa ' + iconClasses)
@@ -58,8 +59,8 @@ export default {
 
     label () {
       // Here, the relatively generic term "element" is chosen to keep the wording generic.
-      const toggleAllLabel = this.value ? de.aria.collapse.all : de.aria.expand.all
-      const toggleLabel = this.value ? de.aria.collapse.element : de.aria.expand.element
+      const toggleAllLabel = this.modelValue ? de.aria.collapse.all : de.aria.expand.all
+      const toggleLabel = this.modelValue ? de.aria.collapse.element : de.aria.expand.element
 
       return this.toggleAll
         ? toggleAllLabel
@@ -69,8 +70,7 @@ export default {
 
   methods: {
     toggle () {
-      this.$emit('input', !this.value)
-      this.$emit('update:modelValue', !this.value)
+      this.$emit('update:modelValue', !this.modelValue)
     },
   },
 }

@@ -4,6 +4,17 @@ Since v0.0.10, this Changelog is formatted according to the [Common Changelog][c
 
 ## Unreleased
 
+## v0.43.0 - 2026-12-18
+
+### Changed
+- ([#1675](https://github.com/demos-europe/demosplan-ui/pull/1675)) DpTreeList: Use vue 3 v-model for the expand/collapse toggle ([@hwiem](https://github.com/hwiem))
+- ([#1668](https://github.com/demos-europe/demosplan-ui/pull/1668)) BREAKING: DpEditor: use `modelValue`/`update:modelValue` instead of `value`/`input` ([@hwiem](https://github.com/hwiem))
+- ([#1662](https://github.com/demos-europe/demosplan-ui/pull/1662)) BREAKING: DpMultiselect: use `modelValue`/`update:modelValue` instead of `value`/`input` ([@hwiem](https://github.com/hwiem))
+- Dependency updates:
+  - vite from 8.3.5 to 8.4.4
+
+## v0.42.0 - 2026-12-17
+
 ### Changed
 - ([#1661](https://github.com/demos-europe/demosplan-ui/pull/1661)) DpTreeList: react to changes of the options prop ([@sakutademos](https://github.com/sakutademos))
 
@@ -21,7 +32,6 @@ Since v0.0.10, this Changelog is formatted according to the [Common Changelog][c
 
 ### Removed
 - ([#1658](https://github.com/demos-europe/demosplan-ui/pull/1658)) BREAKING: Remove deprecated VPopover, use DpPopover instead ([@hwiem](https://github.com/hwiem))
-
 
 ## v0.41.0 - 2026-11-19
 

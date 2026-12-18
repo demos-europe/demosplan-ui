@@ -27,9 +27,9 @@
           v-if="treeData.length > 0"
           class="color--grey"
           data-cy="treeListNodeToggle"
-          :value="allElementsExpanded"
+          :model-value="allElementsExpanded"
           toggle-all
-          @input="toggleAll"
+          @update:model-value="toggleAll"
         />
       </div>
     </div>

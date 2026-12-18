@@ -1,9 +1,34 @@
-import { flushPromises, mount, shallowMount } from '@vue/test-utils'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { flushPromises, mount, shallowMount, type VueWrapper } from '@vue/test-utils'
 import DpTreeList from '~/components/DpTreeList/DpTreeList.vue'
 
+interface TreeNode {
+  id: string
+  type: string
+  attributes?: { title: string }
+  children: TreeNode[]
+}
+
+interface TreeListOptions {
+  branchesSelectable?: boolean
+  dragLeaves?: boolean
+  leavesSelectable?: boolean
+}
+
+// DpTreeList is a plain JS options API component, so `vm` has no inferred members
+interface DpTreeListVm {
+  $props: { options: TreeListOptions, treeData: TreeNode[] }
+  handleNodeSelectionChanged (nodeId: string): void
+  opts: TreeListOptions & { draggable: { handle: string } }
+  selectionManager: { getSelectedNodes (): Array<{ id: string }> }
+  updateOptions (): void
+}
+
+const isBranch = ({ node }: { node: TreeNode }): boolean => node.type === 'Elements'
+
 describe('DpTreeList', () => {
-  let wrapper
-  const createTreeData = () => [
+  let wrapper: VueWrapper<DpTreeListVm>
+  const createTreeData = (): TreeNode[] => [
     {
       id: '1',
       type: 'Elements',
@@ -71,7 +96,7 @@ describe('DpTreeList', () => {
     wrapper = shallowMount(DpTreeList, {
       props: {
         treeData: createTreeData(),
-        branchIdentifier: vi.fn(({ node }) => node.type === 'Elements'),
+        branchIdentifier: vi.fn(isBranch),
         options: {
           branchesSelectable: true,
           leavesSelectable: true,
@@ -79,11 +104,6 @@ describe('DpTreeList', () => {
       },
       attachTo: div,
       global: {
-        config: {
-          globalProperties: {
-            $root: global.$rootMock,
-          },
-        },
         stubs: {
           DpTreeListCheckbox: true,
           DpTreeListToggle: true,
@@ -107,7 +127,7 @@ describe('DpTreeList', () => {
           },
         },
       },
-    })
+    }) as unknown as VueWrapper<DpTreeListVm>
   })
 
   afterEach(() => {
@@ -220,7 +240,7 @@ describe('DpTreeList', () => {
       DpTreeListToggle: true,
     }
 
-    const createNestedTreeData = () => [
+    const createNestedTreeData = (): TreeNode[] => [
       {
         id: 'folder-1',
         type: 'Elements',
@@ -244,7 +264,7 @@ describe('DpTreeList', () => {
       const page = mount({
         components: { DpTreeList },
         data: () => ({ first: createNestedTreeData(), second: createNestedTreeData() }),
-        methods: { branchIdentifier: ({ node }) => node.type === 'Elements' },
+        methods: { branchIdentifier: isBranch },
         template: `
           <div>
             <dp-tree-list ref="first" :tree-data="first" :branch-identifier="branchIdentifier" />
@@ -258,7 +278,7 @@ describe('DpTreeList', () => {
       return page
     }
 
-    const branchNodes = treeList => treeList
+    const branchNodes = (treeList: VueWrapper) => treeList
       .findAllComponents({ name: 'DpTreeListNode' })
       .filter(node => node.vm.isBranch)
 

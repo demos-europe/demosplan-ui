@@ -30,6 +30,12 @@ describe('DpBadge', () => {
     })
   })
 
+  it('applies the correct colors for color=ai', () => {
+    wrapper = shallowMount(DpBadge, { props: { ...defaultProps, color: 'ai' } })
+
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['text-message-ai', 'bg-message-ai']))
+  })
+
   it('applies the correct size class', () => {
     const defaultClasses = ['text-sm', 'py-1.5', 'px-2']
     defaultClasses.forEach(cssClass => {
@@ -60,6 +66,18 @@ describe('DpBadge', () => {
     expect(icon.props('size')).toBe('small')
     expect(wrapper.classes()).toContain('inline-flex')
     expect(wrapper.text()).toBe('Test Badge')
+  })
+
+  it('renders a regular icon by default', () => {
+    wrapper = shallowMount(DpBadge, { props: { ...defaultProps, icon: 'ai' } })
+
+    expect(wrapper.findComponent(DpIcon).props('weight')).toBe('regular')
+  })
+
+  it('renders the icon in the given iconWeight', () => {
+    wrapper = shallowMount(DpBadge, { props: { ...defaultProps, icon: 'ai', iconWeight: 'fill' } })
+
+    expect(wrapper.findComponent(DpIcon).props('weight')).toBe('fill')
   })
 
   it('uses a medium icon for large badges', () => {

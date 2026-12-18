@@ -16,6 +16,7 @@ Since v0.0.10, this Changelog is formatted according to the [Common Changelog][c
 
 ### Changed
 - ([#1668](https://github.com/demos-europe/demosplan-ui/pull/1668)) BREAKING: DpEditor: use `modelValue`/`update:modelValue` instead of `value`/`input` ([@hwiem](https://github.com/hwiem))
+- ([#1662](https://github.com/demos-europe/demosplan-ui/pull/1662)) BREAKING: DpMultiselect: use `modelValue`/`update:modelValue` instead of `value`/`input` ([@hwiem](https://github.com/hwiem))
 
 ### Fixed
 - ([#1664](https://github.com/demos-europe/demosplan-ui/pull/1664)) DpMultiselect: Fix pre-filled required fields failing validation until changed ([@hwiem](https://github.com/hwiem))

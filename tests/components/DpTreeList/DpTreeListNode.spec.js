@@ -71,7 +71,7 @@ describe('DpTreeListNode', () => {
     expect(wrapper.vm.iconClassFolder).toBe('fa fa-folder-open')
   })
 
-  it.skip('changes the icon class to "fa fa-folder" if isExpanded is false', async () => {
+  it('changes the icon class to "fa fa-folder" if isExpanded is false', async () => {
     /**
      * For some reason, the value don't get updated when the button is clicked
      */

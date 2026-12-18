@@ -1,20 +1,24 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mockNode, mockNodeChildren } from './DpTreeListMockData'
-import DpTreeListNode from '~/components/DpTreeList/DpTreeListNode'
-import DpTreeListToggle from '~/components/DpTreeList/DpTreeListToggle'
-import { shallowMount } from '@vue/test-utils'
+import { shallowMount, type VueWrapper } from '@vue/test-utils'
+import DpTreeListNode from '~/components/DpTreeList/DpTreeListNode.vue'
+import DpTreeListToggle from '~/components/DpTreeList/DpTreeListToggle.vue'
+
+// DpTreeListNode is a plain JS options API component, so `vm` has no inferred members
+interface DpTreeListNodeVm {
+  iconClassFolder: string
+  isExpanded: boolean
+}
 
 describe('DpTreeListNode', () => {
-  let mocks
-  let propsData
-  let stubs
-  let wrapper
+  let wrapper: VueWrapper<DpTreeListNodeVm>
 
-  const mockCheckBranch = vi.fn(({ node }) => {
+  const mockCheckBranch = vi.fn(({ node }: { node: { type: string } }) => {
     return node.type === 'elements'
   })
 
   beforeEach(() => {
-    propsData = {
+    const props = {
       children: mockNodeChildren,
       draggable: true,
       handleChange: vi.fn(),
@@ -29,24 +33,17 @@ describe('DpTreeListNode', () => {
       parentSelected: false,
     }
 
-    mocks = {
-      Translator: {
-        trans: vi.fn(key => key),
-      },
-      $on: vi.fn(),
-    }
-
-    stubs = {
-      DpTreeListToggle,
-    }
-
     wrapper = shallowMount(DpTreeListNode, {
-      propsData,
+      props,
       global: {
-        stubs,
-        mocks,
+        stubs: { DpTreeListToggle },
+        mocks: {
+          Translator: {
+            trans: vi.fn((key: string) => key),
+          },
+        },
       },
-    })
+    }) as unknown as VueWrapper<DpTreeListNodeVm>
   })
 
   afterEach(() => {
@@ -72,9 +69,6 @@ describe('DpTreeListNode', () => {
   })
 
   it('changes the icon class to "fa fa-folder" if isExpanded is false', async () => {
-    /**
-     * For some reason, the value don't get updated when the button is clicked
-     */
     const button = wrapper.findComponent(DpTreeListToggle)
 
     await wrapper.setData({ isExpanded: true })

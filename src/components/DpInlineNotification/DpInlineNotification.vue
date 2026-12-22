@@ -114,6 +114,7 @@ export default {
   data () {
     return {
       iconClasses: {
+        ai: 'ai',
         confirm: 'check-circle',
         error: 'warning-circle',
         info: 'info',

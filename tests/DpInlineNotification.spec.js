@@ -53,6 +53,7 @@ describe('DpInlineNotification', () => {
 
   it('renders correct styling and icon for different types', () => {
     const types = [
+      { type: 'ai', class: 'flash-ai', icon: 'ai' },
       { type: 'confirm', class: 'flash-confirm', icon: 'check-circle' },
       { type: 'error', class: 'flash-error', icon: 'warning-circle' },
       { type: 'info', class: 'flash-info', icon: 'info' },

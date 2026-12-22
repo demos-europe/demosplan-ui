@@ -99,6 +99,7 @@ export default {
   data () {
     return {
       closeLabel: de.window.close,
+      closeTimeout: null,
       isClosing: false,
       contentHeight: 0,
       resizeObserver: null,
@@ -160,7 +161,44 @@ export default {
       dialog.classList.add('o-modal--closing')
       this.isClosing = true
 
-      // The actual close() will be called in onAnimationEnd after animation completes
+      // The dialog is closed in onAnimationEnd. The timeout covers a missing or cancelled animation.
+      this.closeTimeout = setTimeout(this.finishClosing, this.getAnimationTime(dialog))
+    },
+
+    finishClosing () {
+      clearTimeout(this.closeTimeout)
+
+      const dialog = this.$refs.dialog
+      if (!dialog || !this.isClosing) return
+
+      if (dialog.open) {
+        dialog.close()
+      } else {
+        dialog.classList.remove('o-modal--closing')
+        this.isClosing = false
+      }
+    },
+
+    /**
+     * Time until the animation of the element has ended for sure, or 0 if it has none.
+     *
+     * @param {HTMLElement} element
+     * @returns {number} milliseconds
+     */
+    getAnimationTime (element) {
+      const { animationDelay, animationDuration, animationName } = window.getComputedStyle(element)
+
+      if (!animationName || animationName === 'none') {
+        return 0
+      }
+
+      // Several animations give a comma separated list of times
+      const toMilliseconds = times => Math.max(0, ...(times || '').split(',').map(time => {
+        return (Number.parseFloat(time) || 0) * (time.trim().endsWith('ms') ? 1 : 1000)
+      }))
+      const animationTime = toMilliseconds(animationDuration) + toMilliseconds(animationDelay)
+
+      return animationTime > 0 ? animationTime + 100 : 0
     },
 
     onDialogClose () {
@@ -183,7 +221,7 @@ export default {
 
       // If closing animation finished, now actually close the dialog
       if (this.isClosing && dialog.classList.contains('o-modal--closing')) {
-        dialog.close()
+        this.finishClosing()
       }
     },
 
@@ -263,6 +301,7 @@ export default {
   },
 
   beforeUnmount () {
+    clearTimeout(this.closeTimeout)
     this.destroyResizeObserver()
   },
 }

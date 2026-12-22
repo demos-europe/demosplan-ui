@@ -187,7 +187,7 @@ const props = defineProps({
   },
 
   /**
-   * Set to false to prevent default behavior onEnter.
+   * By default, Enter does not submit the surrounding form. Set to false to allow it.
    */
   preventDefaultOnEnter: {
     type: Boolean,

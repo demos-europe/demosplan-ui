@@ -74,6 +74,19 @@
           :name="field"
           v-bind="item"
         />
+        <span v-else-if="cellsAsText">
+          <template
+            v-for="(part, partIdx) in textParts(field)"
+            :key="partIdx"
+          >
+            <span
+              v-if="part.isMatch"
+              style="background-color: yellow;"
+              v-text="part.text"
+            />
+            <template v-else>{{ part.text }}</template>
+          </template>
+        </span>
         <span
           v-else
           v-cleanhtml="highlighted(field)"
@@ -142,6 +155,16 @@ export default {
   },
 
   props: {
+    /**
+     * Render the values of cells without a slot as plain text.
+     * By default, they are rendered as sanitized html.
+     */
+    cellsAsText: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
+
     checked: {
       type: Boolean,
       required: true,
@@ -353,6 +376,31 @@ export default {
         }
 
         return style
+      }
+    },
+
+    /**
+     * Splits the text of a cell at the matches of the search term
+     */
+    textParts () {
+      return (field) => {
+        const text = String(this.item[field] ?? '')
+        const parts = []
+        let position = 0
+
+        for (const match of text.matchAll(new RegExp(this.searchTerm, 'gi'))) {
+          if (match[0] === '') {
+            continue
+          }
+          parts.push(
+            { isMatch: false, text: text.slice(position, match.index) },
+            { isMatch: true, text: match[0] },
+          )
+          position = match.index + match[0].length
+        }
+        parts.push({ isMatch: false, text: text.slice(position) })
+
+        return parts.filter(part => part.text !== '')
       }
     },
 

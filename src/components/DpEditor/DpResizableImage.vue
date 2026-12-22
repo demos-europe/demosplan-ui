@@ -11,7 +11,7 @@
       data-cy="editor:resizableImage"
       :src="node.attrs.src"
       :title="imageTitle"
-      @click.ctrl="$root.$emit('open-image-alt-modal', { event: $event, imgId: id, editorId: editor.options.id })"
+      @click.ctrl="editor.emit('editImageAlt', { event: $event, imgId: id })"
     >
   </node-view-wrapper>
 </template>
@@ -57,6 +57,16 @@ export default {
       }
     },
 
+    setAttributes ({ imgId, attrs }) {
+      if (imgId !== this.id) {
+        return
+      }
+
+      Object.keys(attrs).forEach(key => {
+        this.node.attrs[key] = attrs[key]
+      })
+    },
+
     setRatio (updateSize = false) {
       const img = new Image()
 
@@ -85,11 +95,7 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('update-image:' + this.id, data => {
-      Object.keys(data).forEach(key => {
-        this.node.attrs[key] = data[key]
-      })
-    })
+    this.editor.on('updateImage', this.setAttributes)
 
     this.initResizeObserver()
 
@@ -100,6 +106,8 @@ export default {
   },
 
   beforeUnmount () {
+    this.editor.off('updateImage', this.setAttributes)
+
     if (this.observer) {
       this.observer.disconnect()
     }

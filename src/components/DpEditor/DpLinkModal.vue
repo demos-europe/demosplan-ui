@@ -30,10 +30,11 @@
       />
       <dp-checkbox
         id="newTab"
-        v-model="newTab"
+        :checked="newTab"
         :label="{
           text: translations.newTab
         }"
+        @change="checked => newTab = checked"
       />
       <dp-button-row
         class="u-mt"

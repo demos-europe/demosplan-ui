@@ -10,7 +10,7 @@ Since v0.0.10, this Changelog is formatted according to the [Common Changelog][c
   - DpBadge: Add color `ai` and prop `iconWeight`
 
 ### Changed
-- ([#XXXX](https://github.com/demos-europe/demosplan-ui/pull/XXXX)) Publish only the files that are needed to use the package ([@mussbach](https://github.com/mussbach))
+- ([#1678](https://github.com/demos-europe/demosplan-ui/pull/1678)) Publish only the files that are needed to use the package ([@mussbach](https://github.com/mussbach))
 
 ## v0.43.0 - 2026-12-18
 

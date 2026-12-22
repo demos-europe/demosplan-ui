@@ -2,7 +2,8 @@
  * Fails if the npm package would contain files that are not meant to be published, or miss files that consumers need.
  * Allowed files are listed here in addition to the `files` field in package.json, so that a change to one of them is noticed.
  */
-const { execFileSync } = require('child_process')
+const { execFileSync } = require('node:child_process')
+const { dirname, join } = require('node:path')
 const packageJson = require('../package.json')
 
 const allowed = [
@@ -27,7 +28,9 @@ const required = [
   'types/index.ts',
 ]
 
-const output = execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], {
+// Npm is installed next to the node binary, so it is called by absolute path instead of being looked up in PATH
+const npm = join(dirname(process.execPath), 'npm')
+const output = execFileSync(npm, ['pack', '--dry-run', '--json', '--ignore-scripts'], {
   cwd: `${__dirname}/..`,
   encoding: 'utf8',
   maxBuffer: 50 * 1024 * 1024,

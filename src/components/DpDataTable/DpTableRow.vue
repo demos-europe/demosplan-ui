@@ -392,8 +392,10 @@ export default {
           if (match[0] === '') {
             continue
           }
-          parts.push({ isMatch: false, text: text.slice(position, match.index) })
-          parts.push({ isMatch: true, text: match[0] })
+          parts.push(
+            { isMatch: false, text: text.slice(position, match.index) },
+            { isMatch: true, text: match[0] },
+          )
           position = match.index + match[0].length
         }
         parts.push({ isMatch: false, text: text.slice(position) })

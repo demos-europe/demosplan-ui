@@ -367,6 +367,22 @@
 
 <script>
 import {
+  Boilerplate,
+  buildSuggestion,
+  CustomDelete,
+  CustomImage,
+  CustomInsert,
+  CustomLink,
+  CustomMark,
+  InsertAtCursorPos,
+  LanguageToolExtension,
+  Obscure,
+  PreventEditing,
+  Subscript,
+  Superscript,
+} from './libs/customExtensions'
+
+import {
   Bold,
   BulletList,
   Document,
@@ -387,22 +403,6 @@ import {
   Text,
   Underline,
 } from './libs/tiptapExtensions'
-
-import {
-  Boilerplate,
-  buildSuggestion,
-  CustomDelete,
-  CustomImage,
-  CustomInsert,
-  CustomLink,
-  CustomMark,
-  InsertAtCursorPos,
-  LanguageToolExtension,
-  Obscure,
-  PreventEditing,
-  Subscript,
-  Superscript,
-} from './libs/customExtensions'
 
 import {
   CleanHtml,
@@ -1223,7 +1223,7 @@ export default {
      * @returns {String}
      */
     toModelValue (editorHtml) {
-      const isEmpty = editorHtml.split('<p>').join('').split('</p>').join('').trim() === ''
+      const isEmpty = editorHtml.replaceAll('<p>', '').replaceAll('</p>', '').trim() === ''
 
       return isEmpty ? '' : toDpObscure(editorHtml)
     },

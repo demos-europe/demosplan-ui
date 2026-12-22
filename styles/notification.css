@@ -1,0 +1,93 @@
+/**
+ * Styles for DpNotification. Import this file only if the application does not bring its own `c-notify` styles.
+ * `c-notify` is meant for the element that contains the notifications.
+ */
+.c-notify {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 10000;
+  margin: 0 12px;
+}
+
+.c-notify__message {
+  position: relative;
+  box-sizing: border-box;
+  width: 30em;
+  max-width: 100%;
+  margin: 18px 0 12px;
+  padding: 12px 19px;
+  box-shadow: var(--dp-box-shadow-md, 0 4px 10px rgb(0 0 0 / 24%), 0 3px 4px rgb(0 0 0 / 25%));
+  background-color: var(--notify-background);
+  color: var(--notify-text);
+}
+
+.c-notify__message--info {
+  --notify-background: var(--dp-background-color-message-info, #cee6fb);
+  --notify-text: var(--dp-text-color-message-info, #004078);
+  --notify-icon: var(--dp-text-color-message-info-icon, #005eb1);
+  --notify-interactive: var(--dp-text-color-message-info-interactive, #006fd0);
+}
+
+.c-notify__message--confirm {
+  --notify-background: var(--dp-background-color-message-success, #def7de);
+  --notify-text: var(--dp-text-color-message-success, #064006);
+  --notify-icon: var(--dp-text-color-message-success-icon, #186218);
+  --notify-interactive: var(--dp-text-color-message-success-interactive, #228b22);
+}
+
+.c-notify__message--warning {
+  --notify-background: var(--dp-background-color-message-warning, #ffefca);
+  --notify-text: var(--dp-text-color-message-warning, #845d01);
+  --notify-icon: var(--dp-text-color-message-warning-icon, #845d01);
+  --notify-interactive: var(--dp-text-color-message-warning-interactive, #845d01);
+}
+
+.c-notify__message--error {
+  --notify-background: var(--dp-background-color-message-severe, #fcdddd);
+  --notify-text: var(--dp-text-color-message-severe, #820000);
+  --notify-icon: var(--dp-text-color-message-severe-icon, #b20000);
+  --notify-interactive: var(--dp-text-color-message-severe-interactive, #b20000);
+}
+
+.c-notify__message--dev {
+  --notify-background: var(--dp-background-color-message-debug, #dfcced);
+  --notify-text: var(--dp-text-color-message-debug, #4b0085);
+  --notify-icon: var(--dp-text-color-message-debug-icon, #5e00a6);
+  --notify-interactive: var(--dp-text-color-message-debug-interactive, #5e00a6);
+}
+
+.c-notify__icon {
+  color: var(--notify-icon);
+}
+
+.c-notify__closer {
+  position: absolute;
+  top: .25em;
+  right: .25em;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.c-notify__closer:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+.c-notify__closer:hover {
+  opacity: .8;
+}
+
+.c-notify__link {
+  display: block;
+  border-color: var(--notify-interactive) !important;
+  color: var(--notify-interactive) !important;
+}
+
+.c-notify__link:hover {
+  background-color: #fff !important;
+  text-decoration: underline;
+}

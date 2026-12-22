@@ -116,6 +116,16 @@ export default {
   mixins: [tableSelectAllItems],
 
   props: {
+    /**
+     * Render the values of cells without a slot as plain text.
+     * By default, they are rendered as sanitized html.
+     */
+    cellsAsText: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
+
     defaultSortOrder: {
       type: [Object, null],
       required: false,

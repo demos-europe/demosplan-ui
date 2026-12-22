@@ -1,4 +1,5 @@
 import { de } from '~/components/shared/translations'
+import prefixClass from './prefixClass'
 
 const OBSCURE_CLASS = 'u-obscure'
 const OBSCURE_TITLE = de.obscure.title
@@ -27,4 +28,34 @@ const obscureHtml = (html) => {
   return template.innerHTML
 }
 
-export { OBSCURE_CLASS, OBSCURE_TITLE, obscureHtml }
+/**
+ * Counterpart of obscureHtml: replaces the markup for obscured text with <dp-obscure> tags.
+ *
+ * @param {String} html
+ * @returns {String}
+ */
+const toDpObscure = (html) => {
+  if (!html.includes(OBSCURE_CLASS)) {
+    return html
+  }
+
+  const template = document.createElement('template')
+  const classNames = [OBSCURE_CLASS, prefixClass(OBSCURE_CLASS)]
+
+  template.innerHTML = html
+
+  template.content.querySelectorAll('span').forEach(element => {
+    if (!classNames.some(className => element.classList.contains(className))) {
+      return
+    }
+
+    const obscured = document.createElement('dp-obscure')
+
+    obscured.append(...element.childNodes)
+    element.replaceWith(obscured)
+  })
+
+  return template.innerHTML
+}
+
+export { OBSCURE_CLASS, OBSCURE_TITLE, obscureHtml, toDpObscure }

@@ -37,8 +37,10 @@
 </template>
 <script setup>
 
-import { de, DpButton, DpIcon } from '~/components'
 import { NodeViewContent, nodeViewProps, NodeViewWrapper } from '@tiptap/vue-3'
+import { de } from '~/components/shared/translations'
+import DpButton from '~/components/DpButton'
+import DpIcon from '~/components/DpIcon'
 import { Tooltip as vTooltip } from '~/directives'
 
 // Tiptap's fixed node view props. Declared as-is, or they'd become fallthrough attrs in the DOM.

@@ -1,5 +1,6 @@
 <template>
   <vue-multiselect
+    ref="multiselect"
     v-dp-validate-multiselect="required"
     v-bind="{
       allowEmpty,
@@ -28,6 +29,7 @@
       tagPlaceholder,
       trackBy
     }"
+    :aria-controls="`listbox-${id}`"
     :aria-required="required"
     :class="{ 'is-required' : required }"
     :data-cy="dataCy"
@@ -61,7 +63,26 @@
       <slot
         :props="props"
         :name="slot"
-      />
+      >
+        <span
+          v-if="slot === 'tag'"
+          :key="slot"
+          class="multiselect__tag"
+          @mousedown.prevent
+        >
+          <span v-text="getOptionLabel(props.option)" />
+          <i
+            :aria-disabled="disabled || null"
+            :aria-label="translations.removeOption(getOptionLabel(props.option))"
+            class="multiselect__tag-icon"
+            role="button"
+            tabindex="0"
+            @keydown.enter.stop.prevent="props.remove(props.option)"
+            @keydown.space.stop.prevent="props.remove(props.option)"
+            @mousedown.prevent="props.remove(props.option)"
+          />
+        </span>
+      </slot>
     </template>
 
     <!-- put more slots here -->
@@ -446,9 +467,54 @@ export default {
         autocompleteNoResults: de.autocompleteNoResults,
         deselectAll: de.operations.deselect.all,
         noEntriesAvailable: de.noEntriesAvailable,
+        removeOption: (option) => `${option} ${de.operations.remove}`.trim(),
         selectAll: de.operations.select.all,
       },
     }
+  },
+
+  methods: {
+    getOptionLabel (option) {
+      if (option === null || option === undefined) {
+        return ''
+      }
+
+      if (option.isTag) {
+        return option.label
+      }
+
+      if (this.customLabel) {
+        return this.customLabel(option, this.label)
+      }
+
+      return this.label ? option[this.label] : option
+    },
+
+    /**
+     * Vue-multiselect sets a technical aria-label on the search field, which hides its label.
+     */
+    updateSearchFieldLabel () {
+      const searchField = this.$refs.multiselect?.$el?.querySelector?.('.multiselect__input')
+
+      if (!searchField) {
+        return
+      }
+
+      if (this.$attrs['aria-label']) {
+        searchField.setAttribute('aria-label', this.$attrs['aria-label'])
+      } else if (searchField.labels?.length > 0) {
+        searchField.removeAttribute('aria-label')
+      }
+    },
+  },
+
+  mounted () {
+    // Wait for a label that is rendered after this component
+    this.$nextTick(this.updateSearchFieldLabel)
+  },
+
+  updated () {
+    this.updateSearchFieldLabel()
   },
 }
 </script>

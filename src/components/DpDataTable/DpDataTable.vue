@@ -73,6 +73,7 @@
             :ref="`tableRows[${idx}]`"
             :data-cy="`${dataCy}:row:${idx}`"
             :index="idx"
+            :cells-as-text="cellsAsText"
             :checked="elementSelections[item[trackBy]] || false"
             :density="density"
             :expanded="expandedElements[item[trackBy]] || false"
@@ -153,6 +154,7 @@
           :key="item[trackBy]"
         >
           <dp-table-row
+            :cells-as-text="cellsAsText"
             :checked="elementSelections[item[trackBy]] || false"
             :density="density"
             :expanded="expandedElements[item[trackBy]] || false"
@@ -205,9 +207,9 @@
         <!-- noResultsData  -->
         <td
           v-if="searchTermSet"
+          v-cleanhtml="noResults"
           :colspan="colCount"
           class="u-pt"
-          v-html="noResults"
         />
 
         <!-- noEntriesItem -->
@@ -260,6 +262,16 @@ export default {
   mixins: [sessionStorageMixin],
 
   props: {
+    /**
+     * Render the values of cells without a slot as plain text.
+     * By default, they are rendered as sanitized html.
+     */
+    cellsAsText: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
+
     dataCy: {
       type: String,
       required: false,

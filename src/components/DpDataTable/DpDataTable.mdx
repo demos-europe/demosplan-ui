@@ -31,3 +31,8 @@ Each column is defined with a field key that should match properties in the data
 ## With custom styling
 
 <Canvas of={DpDataTableStories.WithCustomStyling} />
+
+## Html in cells
+
+Cells without a slot render their value as sanitized html. Set `cells-as-text` to render all of them as plain text instead,
+for example when the values are entered by users and are not meant to contain formatting.

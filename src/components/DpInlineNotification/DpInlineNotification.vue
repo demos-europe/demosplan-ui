@@ -20,8 +20,8 @@
       />
       <div
         v-if="message"
+        v-cleanhtml="message"
         :data-cy="`${dataCy}:message`"
-        v-html="message"
       />
       <slot />
       <button
@@ -52,6 +52,7 @@
 </template>
 
 <script>
+import { CleanHtml } from '~/directives'
 import { de } from "~/components/shared/translations"
 import DpIcon from '~/components/DpIcon'
 import lscache from 'lscache'
@@ -61,6 +62,10 @@ export default {
 
   components: {
     DpIcon,
+  },
+
+  directives: {
+    cleanhtml: CleanHtml,
   },
 
   props: {
@@ -89,6 +94,9 @@ export default {
       default: null,
     },
 
+    /**
+     * May contain html, which is sanitized before rendering. Use the default slot for plain text.
+     */
     message: {
       type: String,
       required: false,

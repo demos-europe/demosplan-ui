@@ -400,6 +400,8 @@ import {
   LanguageToolExtension,
   Obscure,
   PreventEditing,
+  Subscript,
+  Superscript,
 } from './libs/customExtensions'
 
 import {
@@ -420,6 +422,7 @@ import { handleWordPaste } from './libs/handleWordPaste'
 import { maxlengthHint } from '~/utils/'
 import { mergeAttributes } from '@tiptap/core'
 import { prefixClassMixin } from '~/mixins'
+import { toDpObscure } from '~/utils/obscureHtml'
 import { v4 as uuid } from 'uuid'
 
 export default {
@@ -776,7 +779,7 @@ export default {
     },
 
     isSpellcheckEnabled () {
-      return dplan.settings?.spellcheck?.enabled ?? false
+      return typeof dplan !== 'undefined' && (dplan.settings?.spellcheck?.enabled ?? false)
     },
 
     obscureEnabled () {
@@ -786,7 +789,9 @@ export default {
 
   watch: {
     modelValue (newValue) {
-      if (!this.editor.focused && this.editor.getHTML() !== newValue) {
+      const editorHtml = this.editor.getHTML()
+
+      if (!this.editor.focused && ![editorHtml, this.toModelValue(editorHtml)].includes(newValue)) {
         this.currentValue = newValue
         this.editor.commands.setContent(newValue, false)
       }
@@ -803,7 +808,7 @@ export default {
 
   methods: {
     addAltTextToImage (text) {
-      this.$root.$emit('update-image:' + this.imageId, { alt: text })
+      this.editor.emit('updateImage', { imgId: this.imageId, attrs: { alt: text } })
       this.resetImageId()
       this.emitValue()
     },
@@ -837,6 +842,10 @@ export default {
         HardBreak,
         Heading.configure({ levels: this.toolbar.headings }),
         InsertAtCursorPos,
+        // These marks are always known to the editor, otherwise it would drop them from existing content.
+        Obscure.configure({ enableRules: this.toolbar.obscure }),
+        Subscript,
+        Superscript,
       ]
 
       if (this.suggestions.length > 0) {
@@ -892,10 +901,6 @@ export default {
 
       if (this.toolbar.linkButton) {
         extensions.push(CustomLink.configure({ openOnClick: false }))
-      }
-
-      if (this.toolbar.obscure) {
-        extensions.push(Obscure)
       }
 
       if (this.obscureOnly) {
@@ -1041,7 +1046,7 @@ export default {
       }
 
       this.editor.commands.insertContent(text)
-      this.currentValue = this.editor.getHTML()
+      this.currentValue = toDpObscure(this.editor.getHTML())
     },
 
     /**
@@ -1197,20 +1202,30 @@ export default {
     },
 
     transformObscureTag (value) {
-      const regex = new RegExp(`<span class="${this.prefixClass('u-obscure')}">(.*?)<\\/span>`, 'g')
-      this.currentValue = value.replace(regex, '<dp-obscure>$1</dp-obscure>')
-      const isEmpty = (this.currentValue.split('<p>').join('').split('</p>').join('').trim()) === ''
+      this.currentValue = toDpObscure(value)
 
-      this.$emit('transformObscureTag', isEmpty ? '' : this.currentValue)
+      this.$emit('transformObscureTag', this.toModelValue(value))
 
       return this.currentValue
     },
 
     emitValue () {
-      this.currentValue = this.editor.getHTML()
-      const isEmpty = (this.currentValue.split('<p>').join('').split('</p>').join('').trim()) === ''
+      const editorHtml = this.editor.getHTML()
 
-      this.$emit('update:modelValue', isEmpty ? '' : this.currentValue)
+      this.currentValue = toDpObscure(editorHtml)
+      this.$emit('update:modelValue', this.toModelValue(editorHtml))
+    },
+
+    /**
+     * Converts the html of the editor to the value that is emitted.
+     *
+     * @param {String} editorHtml
+     * @returns {String}
+     */
+    toModelValue (editorHtml) {
+      const isEmpty = editorHtml.split('<p>').join('').split('</p>').join('').trim() === ''
+
+      return isEmpty ? '' : toDpObscure(editorHtml)
     },
 
     showLinkPrompt (_command, attrs) {
@@ -1309,9 +1324,7 @@ export default {
           // Strip img tags from pasted and dropped content
           returnContent = returnContent.replace(/<img.*?>/g, '')
 
-          returnContent = this.transformObscureTag(returnContent)
-
-          return returnContent
+          return toDpObscure(returnContent)
         },
       },
 
@@ -1322,11 +1335,7 @@ export default {
       },
     })
 
-    this.$root.$on('open-image-alt-modal', ({ event, imgId, editorId }) => {
-      if (this.editor.options.id !== editorId) {
-        return
-      }
-
+    this.editor.on('editImageAlt', ({ event, imgId }) => {
       this.imageId = imgId
       this.openUploadModal({ editAltOnly: true, currentAlt: event.target.getAttribute('alt'), imgSrc: event.target.getAttribute('src') })
     })

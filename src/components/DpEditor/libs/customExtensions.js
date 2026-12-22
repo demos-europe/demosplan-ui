@@ -10,6 +10,8 @@ import InsertAtCursorPos from './editorInsertAtCursorPos'
 import LanguageToolExtension from './languageTool/LanguageToolExtension'
 import Obscure from './editorObscure'
 import PreventEditing from './preventEditing'
+import Subscript from './editorSubscript'
+import Superscript from './editorSuperscript'
 import UnAnonymize from './editorUnAnonymize'
 
 export {
@@ -25,5 +27,7 @@ export {
   LanguageToolExtension,
   Obscure,
   PreventEditing,
+  Subscript,
+  Superscript,
   UnAnonymize,
 }

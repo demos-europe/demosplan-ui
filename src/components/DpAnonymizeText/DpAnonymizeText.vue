@@ -66,6 +66,7 @@ import {
 import { BubbleMenu } from '@tiptap/vue-3/menus'
 import { de } from '../shared/translations'
 import { offset } from '@floating-ui/dom'
+import { toDpObscure } from '~/utils/obscureHtml'
 
 export default {
   name: 'DpAnonymizeText',
@@ -118,7 +119,7 @@ export default {
 
       // Update text
       this.editor.commands.setContent(currentValue)
-      this.$emit('change', currentValue)
+      this.$emit('change', toDpObscure(currentValue))
     },
   },
 

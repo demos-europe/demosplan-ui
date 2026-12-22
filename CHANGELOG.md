@@ -8,22 +8,22 @@ Since v0.0.10, this Changelog is formatted according to the [Common Changelog][c
 - ([#1677](https://github.com/demos-europe/demosplan-ui/pull/1677)) ([@rafelddemos](https://github.com/rafelddemos))
   - DpInlineNotification: Add type `ai` with `message-ai` color tokens
   - DpBadge: Add color `ai` and prop `iconWeight`
-- ([#XXXX](https://github.com/demos-europe/demosplan-ui/pull/XXXX)) DpDataTable, DpDataTableExtended: Add prop `cellsAsText` to render cells without a slot as plain text ([@mussbach](https://github.com/mussbach))
-- ([#XXXX](https://github.com/demos-europe/demosplan-ui/pull/XXXX)) DpNotification: Add optional styles in `styles/notification.css` ([@mussbach](https://github.com/mussbach))
-- ([#XXXX](https://github.com/demos-europe/demosplan-ui/pull/XXXX)) toDpObscure: Add util that converts the markup for obscured text back to `<dp-obscure>` tags ([@mussbach](https://github.com/mussbach))
+- ([#1679](https://github.com/demos-europe/demosplan-ui/pull/1679)) DpDataTable, DpDataTableExtended: Add prop `cellsAsText` to render cells without a slot as plain text ([@mussbach](https://github.com/mussbach))
+- ([#1679](https://github.com/demos-europe/demosplan-ui/pull/1679)) DpNotification: Add optional styles in `styles/notification.css` ([@mussbach](https://github.com/mussbach))
+- ([#1679](https://github.com/demos-europe/demosplan-ui/pull/1679)) toDpObscure: Add util that converts the markup for obscured text back to `<dp-obscure>` tags ([@mussbach](https://github.com/mussbach))
 
 ### Changed
-- ([#XXXX](https://github.com/demos-europe/demosplan-ui/pull/XXXX)) DpInlineNotification: Render `message` with `v-cleanhtml` ([@mussbach](https://github.com/mussbach))
-- ([#XXXX](https://github.com/demos-europe/demosplan-ui/pull/XXXX)) DpEditor: `update:modelValue` contains `<dp-obscure>` tags for obscured text, like `transformObscureTag` ([@mussbach](https://github.com/mussbach))
+- ([#1679](https://github.com/demos-europe/demosplan-ui/pull/1679)) DpInlineNotification: Render `message` with `v-cleanhtml` ([@mussbach](https://github.com/mussbach))
+- ([#1679](https://github.com/demos-europe/demosplan-ui/pull/1679)) DpEditor: `update:modelValue` contains `<dp-obscure>` tags for obscured text, like `transformObscureTag` ([@mussbach](https://github.com/mussbach))
 
 ### Fixed
-- ([#XXXX](https://github.com/demos-europe/demosplan-ui/pull/XXXX)) DpEditor: Handle `<dp-obscure>` tags independent of toolbar and css class prefix ([@mussbach](https://github.com/mussbach))
-- ([#XXXX](https://github.com/demos-europe/demosplan-ui/pull/XXXX)) DpEditor: Keep subscript and superscript ([@mussbach](https://github.com/mussbach))
-- ([#XXXX](https://github.com/demos-europe/demosplan-ui/pull/XXXX)) DpEditor: Work in plain vue 3 without a global `dplan` object and `$root.$on` ([@mussbach](https://github.com/mussbach))
-- ([#XXXX](https://github.com/demos-europe/demosplan-ui/pull/XXXX)) DpEditor: Do not emit pasted html before it is part of the content ([@mussbach](https://github.com/mussbach))
-- ([#XXXX](https://github.com/demos-europe/demosplan-ui/pull/XXXX)) DpAnonymizeText: Emit obscured text as `<dp-obscure>` ([@mussbach](https://github.com/mussbach))
-- ([#XXXX](https://github.com/demos-europe/demosplan-ui/pull/XXXX)) DpModal: Close without a css animation ([@mussbach](https://github.com/mussbach))
-- ([#XXXX](https://github.com/demos-europe/demosplan-ui/pull/XXXX)) DpMultiselect: Fix tab order and labels of the search field and the remove buttons of tags ([@mussbach](https://github.com/mussbach))
+- ([#1679](https://github.com/demos-europe/demosplan-ui/pull/1679)) DpEditor: Handle `<dp-obscure>` tags independent of toolbar and css class prefix ([@mussbach](https://github.com/mussbach))
+- ([#1679](https://github.com/demos-europe/demosplan-ui/pull/1679)) DpEditor: Keep subscript and superscript ([@mussbach](https://github.com/mussbach))
+- ([#1679](https://github.com/demos-europe/demosplan-ui/pull/1679)) DpEditor: Work in plain vue 3 without a global `dplan` object and `$root.$on` ([@mussbach](https://github.com/mussbach))
+- ([#1679](https://github.com/demos-europe/demosplan-ui/pull/1679)) DpEditor: Do not emit pasted html before it is part of the content ([@mussbach](https://github.com/mussbach))
+- ([#1679](https://github.com/demos-europe/demosplan-ui/pull/1679)) DpAnonymizeText: Emit obscured text as `<dp-obscure>` ([@mussbach](https://github.com/mussbach))
+- ([#1679](https://github.com/demos-europe/demosplan-ui/pull/1679)) DpModal: Close without a css animation ([@mussbach](https://github.com/mussbach))
+- ([#1679](https://github.com/demos-europe/demosplan-ui/pull/1679)) DpMultiselect: Fix tab order and labels of the search field and the remove buttons of tags ([@mussbach](https://github.com/mussbach))
 
 ## v0.43.0 - 2026-12-18
 

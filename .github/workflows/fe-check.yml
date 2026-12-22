@@ -34,3 +34,9 @@ jobs:
 
       - name: Run tests
         run: yarn test
+
+      - name: Build
+        run: yarn build:tokens && yarn build
+
+      - name: Check package contents
+        run: yarn check:package

@@ -10,10 +10,21 @@
   ],
   "exports": {
     ".": "./dist/demosplan-ui.mjs",
-    "./dist/demosplan-ui.css": "./dist/demosplan-ui.css",
     "./styles/*": "./styles/*",
     "./tokens/*": "./tokens/*"
   },
+  "files": [
+    "CHANGELOG.md",
+    "dist",
+    "src",
+    "!src/**/*.mdx",
+    "!src/**/*.stories.*",
+    "styles",
+    "tailwind.config.js",
+    "tokens/dist/**",
+    "tokens/src/**",
+    "types"
+  ],
   "dependencies": {
     "@braintree/sanitize-url": "^7.0.0",
     "@floating-ui/dom": "^1.6.0",
@@ -115,7 +126,8 @@
   "scripts": {
     "build:storybook": "storybook build",
     "build:tokens": "node scripts/buildTokens.js",
-    "prepack": "yarn build:tokens && yarn build",
+    "check:package": "node scripts/checkPackageContents.js",
+    "prepack": "yarn build:tokens && yarn build && yarn check:package",
     "sb": "node scripts/storybook.js",
     "build": "vite build",
     "build:dev": "vite build --mode development",
